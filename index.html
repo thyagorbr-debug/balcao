@@ -95,7 +95,27 @@
   .seal.care,.seal.suplemento{background:var(--blue-soft);color:var(--blue)}
   .seal.cat{background:#eef2f1;color:var(--muted)}
   .seal.confirmar{background:var(--amber-soft);color:var(--amber)}
-  .seal.receita{background:var(--danger-soft);color:var(--danger)}
+  .seal.receita{background:var(--danger);color:#fff}
+  .seal.detalhe{background:#fff;border:1.5px solid var(--danger);color:var(--danger)}
+  .seal.detalhe.preta{background:#102a2e;border-color:#102a2e;color:#fff}
+  .ac-item>span:not(.ac-seal){flex:1;min-width:0}
+  .ac-seal{max-width:46%}
+  .ac-seal .seal{white-space:normal;justify-content:flex-end;text-align:right}
+  @media (max-width:560px){
+    .ac-item{flex-wrap:wrap}
+    .ac-item>span:not(.ac-seal){flex:1 1 calc(100% - 54px)}
+    .ac-seal{flex:1 1 100%;margin-left:54px;max-width:none;text-align:left}
+    .ac-seal .seal{justify-content:flex-start;text-align:left}
+  }
+  .outro-row .seal{white-space:normal}
+  .orientacao{margin-top:1.1rem;border:2px solid #f0b8b2;background:#fff7f6;border-radius:var(--radius);padding:1.15rem 1.3rem;color:#5c1712}
+  .orientacao.confirmar{border-color:#eed9a8;background:#fffaf0;color:#5c430a}
+  .orientacao .pitch-kicker{color:var(--danger)}
+  .orientacao.confirmar .pitch-kicker{color:var(--amber)}
+  .orientacao p{margin:0;font-size:1.02rem;line-height:1.55;max-width:68ch}
+  .camp-principal{margin-top:1.1rem}
+  .li-rx{margin-top:.4rem;font-size:.84rem;font-weight:600;color:var(--danger)}
+  .li-rx.confirmar{color:var(--amber)}
   .seal.campanha{background:var(--purple-soft);color:var(--purple)}
   .price{font-weight:800;font-size:1.1rem}
   .price small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
@@ -283,21 +303,21 @@
     </div>
 
     <h1>O cliente pediu um item? <span class="accent">Complete o cuidado — e o ticket.</span></h1>
-    <p class="lede">Digite o produto que o cliente veio buscar. A ferramenta consulta o catálogo público da Drogaria Venâncio, sugere complementos seguros logo abaixo, prioriza itens de campanha quando combinam de verdade e entrega um texto pronto para apresentar — sem promessa de cura e sem empurrar medicamento desnecessário.</p>
+    <p class="lede">Digite o produto que o cliente veio buscar — inclusive medicamento que precisa de prescrição, que aparece como item principal com selo próprio e orientação de conferência da receita. A ferramenta consulta o catálogo público da Drogaria Venâncio, sugere complementos seguros logo abaixo, prioriza itens de campanha quando combinam de verdade e entrega um texto pronto para apresentar — sem promessa de cura e sem empurrar medicamento desnecessário.</p>
 
     <div class="searchbox">
       <form class="search-row" id="searchForm" autocomplete="off">
         <span class="icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         </span>
-        <input id="q" type="search" placeholder="Ex.: dipirona, protetor solar, fralda…"
+        <input id="q" type="search" placeholder="Ex.: dipirona, amoxicilina, protetor solar, fralda…"
                aria-label="Buscar produto" role="combobox" aria-expanded="false"
                aria-controls="autocomplete" aria-autocomplete="list">
         <button class="btn-search" type="submit">Buscar</button>
       </form>
       <div class="autocomplete" id="autocomplete" role="listbox" aria-label="Sugestões de produtos"></div>
     </div>
-    <p class="source-note">Produtos e preços consultados no site da Drogaria Venâncio; podem variar por loja/região e mudar sem aviso. Esta é uma ferramenta interna de apoio à venda, não é o site oficial da Venâncio.</p>
+    <p class="source-note">Produtos e preços consultados no site da Drogaria Venâncio; podem variar por loja/região e mudar sem aviso. Medicamento com prescrição só aparece como item principal buscado, marcado com o selo “Precisa de prescrição” — confira a receita antes de dispensar. Esta é uma ferramenta interna de apoio à venda, não é o site oficial da Venâncio.</p>
 
     <div class="quick" aria-label="Exemplos rápidos">
       <span class="quick-label">Testar com:</span>
@@ -309,6 +329,7 @@
       <button class="chip" data-example="fralda">fralda</button>
       <button class="chip" data-example="vitamina C">vitamina C</button>
       <button class="chip" data-example="antiácido">antiácido</button>
+      <button class="chip" data-example="ibuprofeno">ibuprofeno</button>
     </div>
   </div>
 </header>
@@ -330,7 +351,7 @@
         <h2>Lista do cliente</h2>
         <span class="count-badge" id="listCount">0</span>
       </div>
-      <p class="list-note">Lista de apoio ao atendimento — não é carrinho oficial, não reserva estoque e não garante preço. Confira tudo no sistema da loja antes de fechar a venda.</p>
+      <p class="list-note">Lista de apoio ao atendimento — não é carrinho oficial, não reserva estoque e não garante preço. Item que exige receita vem marcado na lista: confira a receita válida e a retenção, quando exigida, antes de dispensar. Confira tudo no sistema da loja antes de fechar a venda.</p>
       <div id="listBody"></div>
       <div class="list-total" id="listTotal" hidden>
         <span>Total estimado</span>
@@ -346,7 +367,7 @@
 <section class="camp-sec" id="campanhas">
   <div class="wrap">
     <h2>Campanhas e metas</h2>
-    <p class="intro">Suba a imagem ou o PDF do material da campanha. A leitura acontece <strong>localmente, neste navegador</strong> — o arquivo não é enviado para nenhum servidor e nenhum login é pedido. Depois da leitura, você confere campo a campo antes de ativar: nada entra nas sugestões sem o seu “Conferi e ativar campanha”. Não suba documentos com dados pessoais de clientes.</p>
+    <p class="intro">Campanha de item que precisa de prescrição nunca entra como complemento: ela só aparece como item principal quando o cliente busca/apresenta receita daquele item ou princípio ativo. Suba a imagem ou o PDF do material da campanha. A leitura acontece <strong>localmente, neste navegador</strong> — o arquivo não é enviado para nenhum servidor e nenhum login é pedido. Depois da leitura, você confere campo a campo antes de ativar: nada entra nas sugestões sem o seu “Conferi e ativar campanha”. Não suba documentos com dados pessoais de clientes.</p>
 
     <div class="dropzone" id="dropzone">
       <p><strong>Arraste a imagem ou o PDF da campanha aqui</strong></p>
@@ -372,7 +393,7 @@
 <section class="arch-sec">
   <div class="wrap">
     <h2>Como esta ferramenta funciona</h2>
-    <p class="intro">Protótipo interno, ainda não publicado. A interface pode morar no GitHub Pages; os produtos vêm do catálogo público da Venâncio e as campanhas, do material que você conferir aqui.</p>
+    <p class="intro">Protótipo interno publicado em <a href="https://thyagorbr-debug.github.io/balcao/" target="_blank" rel="noopener">thyagorbr-debug.github.io/balcao</a>. Os produtos vêm do catálogo público da Venâncio e as campanhas, do material que você conferir aqui.</p>
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
@@ -382,17 +403,17 @@
       <div class="step">
         <div class="num">2</div>
         <h3>Regras próprias de combinação e segurança</h3>
-        <p>Quem decide o que combina é a nossa regra por categoria/intenção, com travas: nada de duplicar princípio ativo, nada de item com prescrição ou segurança não confirmada nas sugestões, e selo de “isento de prescrição” só quando os dados da loja dizem isso explicitamente.</p>
+        <p>Quem decide o que combina é a nossa regra por categoria/intenção, com travas: nada de duplicar princípio ativo; medicamento com prescrição só entra como item principal buscado, com selo “Precisa de prescrição” (e tarja/antibiótico/retenção quando a fonte indica) e orientação de conferência — nunca como “leve também”. Nas sugestões complementares, só itens seguros confirmados. Selo de “isento de prescrição” só com evidência explícita da fonte; status incerto vira “Confirmar prescrição com o farmacêutico”.</p>
       </div>
       <div class="step">
         <div class="num">3</div>
         <h3>Campanhas conferidas por você</h3>
-        <p>Imagem/PDF da campanha é lido localmente (texto do PDF ou OCR), você confere preço, mecânica e validade, e só então a campanha passa a ter prioridade nas sugestões — quando combina e é segura.</p>
+        <p>Imagem/PDF da campanha é lido localmente (texto do PDF ou OCR), você confere preço, mecânica e validade, e só então a campanha passa a ter prioridade nas sugestões — quando combina e é segura. Campanha com prescrição só aparece como item principal buscado, com conferência da receita.</p>
       </div>
       <div class="step">
         <div class="num">4</div>
-        <h3>Caminho para publicar</h3>
-        <p>Para uso público/comercial, o recomendável é autorização da Venâncio e, idealmente, um feed/API oficial ou planilha aprovada. Uma planilha do Google pode entrar como camada opcional para regras, campanhas e produtos prioritários. Sincronizar campanhas entre aparelhos ou usar IA de leitura pede um backend seguro.</p>
+        <h3>Publicação e próximos passos</h3>
+        <p>A versão atual está publicada no GitHub Pages. Para uso público/comercial, o recomendável é autorização da Venâncio e, idealmente, um feed/API oficial ou planilha aprovada. Uma planilha do Google pode entrar como camada opcional para regras, campanhas e produtos prioritários. Sincronizar campanhas entre aparelhos ou usar IA de leitura pede um backend seguro.</p>
       </div>
     </div>
   </div>
@@ -401,7 +422,7 @@
 <footer>
   <div class="wrap">
     <p><strong>Ferramenta interna de apoio ao balcão — protótipo independente.</strong> Não é o site oficial da Drogaria Venâncio; produtos e preços são consultados no site da loja e podem variar por loja/região e mudar sem aviso.</p>
-    <p><strong>Uso responsável:</strong> sugestões são complementos de cuidado e conveniência — não substituem orientação profissional, não fazem diagnóstico e não prometem cura. Confira a bula e fale com o farmacêutico se o cliente usa outros medicamentos, está grávida, amamentando ou se os sintomas persistirem.</p>
+    <p><strong>Uso responsável:</strong> medicamento que precisa de prescrição só é dispensado com receita válida conferida (posologia, alergias, interações e duplicidade), com retenção quando exigida — na dúvida, chame o farmacêutico e não sugira substituição. Sugestões são complementos de cuidado e conveniência — não substituem orientação profissional, não fazem diagnóstico e não prometem cura. Confira a bula e fale com o farmacêutico se o cliente usa outros medicamentos, está grávida, amamentando ou se os sintomas persistirem.</p>
   </div>
 </footer>
 
@@ -500,8 +521,10 @@ function detectarIntencao(nome, categorias, termo){
 }
 
 /* Complementos por intenção: termo de busca na Venâncio + motivo.
-   Só entram nas sugestões itens seguros (MIP confirmado, cuidado
-   pessoal ou suplemento), sem duplicar princípio ativo. */
+   Só entram nas sugestões complementares itens seguros (MIP
+   confirmado, cuidado pessoal ou suplemento), sem duplicar
+   princípio ativo. Medicamento com prescrição nunca entra aqui:
+   ele só aparece como item principal buscado (exceção controlada). */
 var COMPLEMENTOS = {
   "dor-febre":[
     {termo:"termômetro", motivo:"ajuda o cliente a acompanhar a temperatura em casa, sem achismo."},
@@ -580,44 +603,89 @@ var INTENCOES_RELACIONADAS = {
   "geral":[]
 };
 
-/* ---------- segurança farmacêutica ---------- */
-var PA_BLOQUEIO = ["nistatina","amoxicilina","azitromicina","cefalexina","ciprofloxacino",
+/* ---------- segurança farmacêutica ----------
+   Exceção controlada: a busca e o item principal aceitam
+   medicamento com prescrição vindo da fonte/base, sempre com
+   selo "Precisa de prescrição" e orientação de conferência.
+   O que continua proibido é sugerir esse item como complemento
+   ("leve também") para aumentar ticket. "bloqueado" abaixo
+   significa fora das sugestões complementares, não fora da busca. */
+var PA_PRESCRICAO = ["nistatina","amoxicilina","azitromicina","cefalexina","ciprofloxacino",
   "levofloxacino","metronidazol","betametasona","dexametasona","prednisona","prednisolona",
   "hidrocortisona","clobetasol","mometasona","fluconazol","cetoconazol","itraconazol",
   "clonazepam","diazepam","alprazolam","zolpidem","tramadol","codeina","morfina",
   "isotretinoina","tretinoina","sildenafila","tadalafila"];
 var ANALGESICOS = ["dipirona","paracetamol","ibuprofeno","diclofenaco","cetoprofeno","nimesulida","aspirina","acido acetilsalicilico"];
 
-/* selo: mip | cuidado | suplemento | confirmar | receita */
+/* selo: mip | cuidado | suplemento | confirmar | receita
+   detalhes: tarja/antibiótico/retenção etc., só quando a fonte
+   indica explicitamente — nunca por chute. */
 function classificarSeguranca(d){
   var cats = normalizar((d.categorias||[]).join(" "));
   var texto = normalizar(d.texto||"");
   var nome = normalizar(d.nome||"");
   var pa = normalizar(d.principioAtivo||"");
-  var receita = false;
-  if(normalizar(d.retencao)==="sim" || normalizar(d.vendaControlada)==="sim" || normalizar(d.requerCrm)==="sim") receita = true;
-  if(cats.indexOf("/prescricao/")>-1 || cats.indexOf("antibiotico")>-1) receita = true;
-  ["venda sob prescricao","sob prescricao medica","tarja vermelha","tarja preta","medicamento controlado","uso controlado"]
+  var receita = false, detalhes = [];
+  function detalhe(x){ if(detalhes.indexOf(x)===-1) detalhes.push(x); }
+  if(normalizar(d.retencao)==="sim"){ receita = true; detalhe("Retenção de receita"); }
+  if(normalizar(d.vendaControlada)==="sim"){ receita = true; detalhe("Venda controlada"); }
+  if(normalizar(d.requerCrm)==="sim") receita = true;
+  if(normalizar(d.antibiotico)==="sim"){ receita = true; detalhe("Antibiótico"); }
+  if(cats.indexOf("/prescricao/")>-1) receita = true;
+  if(cats.indexOf("antibiotico")>-1){ receita = true; detalhe("Antibiótico"); }
+  if(texto.indexOf("tarja preta")>-1){ receita = true; detalhe("Tarja preta"); }
+  if(texto.indexOf("tarja vermelha")>-1){ receita = true; detalhe("Tarja vermelha"); }
+  if(texto.indexOf("retencao de receita")>-1 || texto.indexOf("retencao da receita")>-1){
+    receita = true; detalhe("Retenção de receita");
+  }
+  ["venda sob prescricao","sob prescricao medica","uso sob prescricao","somente com prescricao",
+   "apenas com prescricao","mediante prescricao","com apresentacao de receita","exige receita",
+   "necessita de prescricao","medicamento controlado","uso controlado","nao isento de prescricao",
+   "nao e isento de prescricao"]
     .forEach(function(x){ if(texto.indexOf(x)>-1) receita = true; });
-  PA_BLOQUEIO.forEach(function(x){ if(pa.indexOf(x)>-1 || nome.indexOf(x)>-1) receita = true; });
-  if(receita) return {selo:"receita", bloqueado:true};
-  var mip = ["isento de prescricao","isentos de prescricao","sem necessidade de prescricao","dispensado de prescricao"]
-    .some(function(x){ return texto.indexOf(x)>-1; });
-  if(mip) return {selo:"mip", bloqueado:false};
+  PA_PRESCRICAO.forEach(function(x){ if(pa.indexOf(x)>-1 || nome.indexOf(x)>-1) receita = true; });
+  if(receita) return {selo:"receita", bloqueado:true, detalhes:detalhes};
+  var negacaoIsento = texto.indexOf("nao isento")>-1 || texto.indexOf("nao e isento")>-1
+    || texto.indexOf("nao sao isentos")>-1;
+  var mip = !negacaoIsento && (["isento de prescricao","isentos de prescricao","sem necessidade de prescricao","dispensado de prescricao"]
+    .some(function(x){ return texto.indexOf(x)>-1; })
+    || cats.indexOf("isentos de prescricao")>-1 || cats.indexOf("isento de prescricao")>-1);
+  if(mip) return {selo:"mip", bloqueado:false, detalhes:[]};
   if(cats.indexOf("vitaminas")>-1 || cats.indexOf("suplemento")>-1 || nome.indexOf("suplemento")>-1)
-    return {selo:"suplemento", bloqueado:false};
-  if(cats.indexOf("/medicamentos/")===-1 && !pa) return {selo:"cuidado", bloqueado:false};
+    return {selo:"suplemento", bloqueado:false, detalhes:[]};
+  if(cats.indexOf("/medicamentos/")===-1 && !pa) return {selo:"cuidado", bloqueado:false, detalhes:[]};
   if(cats.indexOf("/medicamentos/")===-1 && (normalizar(d.tipoMedicamento)==="outro" || !d.tipoMedicamento))
-    return {selo:"cuidado", bloqueado:false};
-  return {selo:"confirmar", bloqueado:false};
+    return {selo:"cuidado", bloqueado:false, detalhes:[]};
+  /* sem evidência de isenção, nunca vira "isento": confirma antes */
+  return {selo:"confirmar", bloqueado:false, detalhes:[]};
 }
 function seloSeguro(selo){ return selo==="mip" || selo==="cuidado" || selo==="suplemento"; }
-function htmlSelo(selo){
+function htmlSelo(selo, detalhes){
   if(selo==="mip") return '<span class="seal mip">'+icone("check")+'Isento de prescrição</span>';
   if(selo==="cuidado") return '<span class="seal care">Cuidado pessoal</span>';
   if(selo==="suplemento") return '<span class="seal suplemento">Suplemento alimentar</span>';
-  if(selo==="receita") return '<span class="seal receita">'+icone("alert")+'Requer prescrição</span>';
-  return '<span class="seal confirmar">'+icone("alert")+'Confirmar com o farmacêutico</span>';
+  if(selo==="receita"){
+    return '<span class="seal receita">'+icone("alert")+'Precisa de prescrição</span>'
+      +(detalhes||[]).map(function(x){
+        return '<span class="seal detalhe'+(x==="Tarja preta"?" preta":"")+'">'+escapar(x)+'</span>';
+      }).join("");
+  }
+  return '<span class="seal confirmar">'+icone("alert")+'Confirmar prescrição com o farmacêutico</span>';
+}
+/* Orientação interna quando o item principal precisa de receita
+   ou está incerto: nada de texto de venda, substituição ou cura. */
+function htmlOrientacaoPrescricao(selo){
+  if(selo==="receita")
+    return '<div class="orientacao"><div class="pitch-kicker">Uso interno — item com prescrição</div>'
+      +'<p>Não apresente como oferta e <strong>não sugira substituição</strong>. Confira a <strong>receita válida</strong> '
+      +'(paciente, medicamento, concentração, quantidade e posologia), alergias, interações e duplicidade com o que o cliente já usa. '
+      +'Faça a retenção da receita quando exigida. Se faltar receita ou houver qualquer dúvida, <strong>chame o farmacêutico</strong> antes de dispensar.</p></div>';
+  if(selo==="confirmar")
+    return '<div class="orientacao confirmar"><div class="pitch-kicker">Uso interno — prescrição não confirmada</div>'
+      +'<p>Os dados da fonte não confirmam se este item é isento de prescrição — <strong>não trate como isento</strong>. '
+      +'Confirme com o farmacêutico ou na bula antes de dispensar, sem sugerir substituição. '
+      +'Se precisar de receita, confira a receita válida, a posologia, alergias, interações e duplicidade.</p></div>';
+  return "";
 }
 function tokensPA(pa){
   return normalizar(pa||"").split(/[^a-z0-9]+/).filter(function(t){ return t.length>3; });
@@ -686,10 +754,12 @@ function normalizarProdutoVTEX(p){
   var seg=classificarSeguranca({
     nome:p.productName, categorias:cats,
     principioAtivo:specVTEX(p,"Principio Ativo"),
-    texto:limparHtml(p.description||"")+" "+specVTEX(p,"Descrição")+" "+specVTEX(p,"Uso e Consumo"),
+    texto:limparHtml(p.description||"")+" "+specVTEX(p,"Descrição")+" "+specVTEX(p,"Uso e Consumo")
+      +" "+specVTEX(p,"Classificação")+" "+(specVTEX(p,"Tarja")?"tarja "+specVTEX(p,"Tarja"):""),
     retencao:specVTEX(p,"Retenção Receita"),
     vendaControlada:specVTEX(p,"Venda Controlada"),
     requerCrm:specVTEX(p,"Requer CRM"),
+    antibiotico:specVTEX(p,"Antibiótico"),
     tipoMedicamento:specVTEX(p,"Tipo Medicamento")
   });
   return {
@@ -701,7 +771,7 @@ function normalizarProdutoVTEX(p){
     link:"https://www.drogariavenancio.com.br/"+(p.linkText||"")+"/p",
     categoria:catLabel, categorias:cats,
     principioAtivo:specVTEX(p,"Principio Ativo"),
-    selo:seg.selo, bloqueado:seg.bloqueado, descricao:desc, fonte:"live"
+    selo:seg.selo, bloqueado:seg.bloqueado, detalhes:seg.detalhes, descricao:desc, fonte:"live"
   };
 }
 function relevanciaReal(prod, termo){
@@ -768,6 +838,10 @@ function produtosSnapshot(ids){
     if(!p) return null;
     var copia={}; for(var k in p) copia[k]=p[k];
     copia.fonte="snapshot";
+    if(!copia.detalhes){
+      var catsSnap=normalizar((copia.categorias||[]).join(" "));
+      copia.detalhes=(copia.selo==="receita" && catsSnap.indexOf("antibiotico")>-1)?["Antibiótico"]:[];
+    }
     return copia;
   }).filter(Boolean);
 }
@@ -777,7 +851,7 @@ function buscarSnapshot(termo){
   var chaves=Object.keys(SNAPSHOT.termos).sort(function(a,b){ return b.length-a.length; });
   for(var i=0;i<chaves.length;i++){
     if(t.indexOf(chaves[i])>-1 || chaves[i].indexOf(t)>-1)
-      return produtosSnapshot(SNAPSHOT.termos[chaves[i]]);
+      return ordenarReais(produtosSnapshot(SNAPSHOT.termos[chaves[i]]), termo);
   }
   var toks=t.split(/[^a-z0-9]+/).filter(function(x){ return x.length>2; });
   if(!toks.length) return [];
@@ -820,7 +894,7 @@ var registro={}; /* id -> {id,nome,preco,link,fonteLabel} */
 var lista={};    /* id -> quantidade */
 function registrar(item){ if(item && item.id) registro[item.id]=item; }
 function registrarReal(p){
-  registrar({id:p.id,nome:p.nome,preco:p.preco,link:p.link,
+  registrar({id:p.id,nome:p.nome,preco:p.preco,link:p.link,selo:p.selo,detalhes:p.detalhes||[],
     fonteLabel:p.fonte==="live"?"preço consultado agora na Venâncio":"preço consultado em "+SNAPSHOT_DATA_CONSULTA+" na Venâncio"});
 }
 function qtdNaLista(id){ return lista[id]||0; }
@@ -851,6 +925,10 @@ function renderLista(){
       var p=registro[id];
       return '<div class="list-item"><div class="li-main">'
         +'<div class="li-name">'+escapar(p.nome)+'</div>'
+        +(p.selo==="receita"?'<div class="li-rx"><span class="seal receita">'+icone("alert")+'Exige receita</span>'
+          +((p.detalhes||[]).length?' '+htmlSelo("receita",p.detalhes).replace(/^<span class="seal receita">[\s\S]*?<\/span>/,""):"")
+          +'<br>Confira a receita válida e a retenção, quando exigida, antes de dispensar.</div>':"")
+        +(p.selo==="confirmar"?'<div class="li-rx confirmar">Confirmar prescrição com o farmacêutico antes de dispensar.</div>':"")
         +'<div class="li-price">'+reais(p.preco)+' cada · '+escapar(p.fonteLabel||"")+'</div>'
         +(p.link?'<div><a class="link-venancio" href="'+escapar(p.link)+'" target="_blank" rel="noopener">Ver na Venâncio ↗</a></div>':"")
         +'<div class="qty"><button type="button" data-dec="'+id+'" aria-label="Diminuir quantidade de '+escapar(p.nome)+'">−</button>'
@@ -1219,26 +1297,52 @@ function campanhaVencida(c){
   return !!(c.validadeFim && diasAte(c.validadeFim)<0);
 }
 function registrarCampanha(c){
-  registrar({id:"camp"+c.id,nome:c.nome+(c.apresentacao?" — "+c.apresentacao:""),
-    preco:(c.precoPromo!=null?c.precoPromo:c.precoNormal),link:c.linkVenancio||"",
+    registrar({id:"camp"+c.id,nome:c.nome+(c.apresentacao?" — "+c.apresentacao:""),
+    preco:(c.precoPromo!=null?c.precoPromo:c.precoNormal),link:c.linkVenancio||"",selo:c.seguranca,detalhes:[],
     fonteLabel:"preço de campanha conferido no material"+(c.validadeFim?" · válido até "+dataBR(c.validadeFim):"")});
 }
 
-/* Avaliação: campanha só entra se combinar e for segura.
-   O que não entrar ganha explicação interna do porquê. */
-function avaliarCampanhas(intencao, nomeBuscado, principioAtivoBuscado){
-  var sugeridas=[], naoSugeridas=[];
+/* Avaliação: campanha só entra como complemento se combinar e
+   for segura. Campanha com prescrição nunca é complemento: só
+   aparece como item principal quando o cliente buscou/apresentou
+   receita daquele item ou princípio ativo. O que não entrar
+   ganha explicação interna do porquê. */
+var TOKENS_GENERICOS_PA=["cloridrato","maleato","besilato","hemifumarato","sulfato","fosfato",
+  "sodico","sodica","potassico","calcico","monoidratada","di-hidratada","generico","comprimidos",
+  "comprimido","capsulas","capsula","caixa","frasco","solucao","suspensao","injetavel"];
+function tokensRelevantes(txt){
+  return normalizar(txt||"").split(/[^a-z0-9]+/).filter(function(t){
+    return t.length>3 && TOKENS_GENERICOS_PA.indexOf(t)===-1;
+  });
+}
+function campanhaCorrespondeBusca(c, nomeBuscado, principioAtivoBuscado, termoBuscado){
+  var paCamp=tokensRelevantes(c.principioAtivo), paBusc=tokensRelevantes(principioAtivoBuscado);
+  if(paCamp.length && paBusc.length && paCamp.some(function(t){ return paBusc.indexOf(t)>-1; })) return true;
+  var alvo=normalizar((nomeBuscado||"")+" "+(principioAtivoBuscado||"")+" "+(termoBuscado||""));
+  var nomeCamp=tokensRelevantes(c.nome);
+  if(nomeCamp.length && nomeCamp.every(function(t){ return alvo.indexOf(t)>-1; })) return true;
+  var termoToks=tokensRelevantes(termoBuscado);
+  var campTxt=normalizar((c.nome||"")+" "+(c.principioAtivo||""));
+  if(termoToks.length && termoToks.every(function(t){ return campTxt.indexOf(t)>-1; })) return true;
+  return jaEhEsseItem(nomeBuscado,c.nome);
+}
+function avaliarCampanhas(intencao, nomeBuscado, principioAtivoBuscado, termoBuscado){
+  var sugeridas=[], naoSugeridas=[], principal=[];
   campanhas.filter(function(c){ return c.ativa; }).forEach(function(c){
     if(campanhaVencida(c)){
       naoSugeridas.push({campanha:c,razao:"a campanha venceu em "+dataBR(c.validadeFim)+" — não oferecer com preço/mecânica vencidos."});
       return;
     }
     if(c.seguranca==="receita"){
-      naoSugeridas.push({campanha:c,razao:"o item da campanha requer prescrição — não sugerir como complemento de balcão."});
+      if(campanhaCorrespondeBusca(c,nomeBuscado,principioAtivoBuscado,termoBuscado)){
+        principal.push({campanha:c});
+      }else{
+        naoSugeridas.push({campanha:c,razao:"o item da campanha precisa de prescrição — não entra como complemento nem para aumentar ticket; só aparece como item principal quando o cliente busca/apresenta receita deste item ou princípio ativo."});
+      }
       return;
     }
     if(c.seguranca==="confirmar" || !c.seguranca){
-      naoSugeridas.push({campanha:c,razao:"a segurança do item ainda está como “confirmar com o farmacêutico” — confirme no material/bula antes de sugerir."});
+      naoSugeridas.push({campanha:c,razao:"a segurança do item ainda está como “confirmar prescrição com o farmacêutico” — confirme no material/bula antes de sugerir."});
       return;
     }
     var dupPA=duplicaPrincipioAtivo(
@@ -1257,7 +1361,7 @@ function avaliarCampanhas(intencao, nomeBuscado, principioAtivoBuscado){
     }
     sugeridas.push({campanha:c});
   });
-  return {sugeridas:sugeridas.slice(0,2), naoSugeridas:naoSugeridas};
+  return {sugeridas:sugeridas.slice(0,2), naoSugeridas:naoSugeridas, principal:principal};
 }
 function htmlNotaCampanhasNaoSugeridas(naoSugeridas){
   if(!naoSugeridas.length) return "";
@@ -1280,6 +1384,30 @@ function htmlCardCampanha(c){
     +(c.validadeFim?'<p class="desc"><strong>Validade conferida:</strong> até '+dataBR(c.validadeFim)+'</p>':"")
     +'<div class="reason"><b>Combina porque</b> é item de campanha da mesma necessidade desta compra — e está dentro da validade conferida.</div>'
     +'<p class="frase10">“'+escapar(apoio.frase10)+'”</p>'
+    +'<div class="card-foot"><div class="price" style="font-size:1rem">'
+    +(c.precoNormal!=null&&c.precoPromo!=null&&c.precoNormal>c.precoPromo?'<span class="price-old">'+reais(c.precoNormal)+'</span>':"")
+    +reais(preco)+'<small>preço conferido no material da campanha</small></div>'
+    +'<button type="button" class="btn-add camp" data-add="camp'+c.id+'"></button></div>'
+    +(c.linkVenancio?'<div><a class="link-venancio" href="'+escapar(c.linkVenancio)+'" target="_blank" rel="noopener">Ver na Venâncio ↗</a></div>':"")
+    +'</article>';
+}
+
+/* Campanha com prescrição correspondente à busca: item principal,
+   sem frase de abordagem — só conferência da receita. */
+function htmlCardCampanhaPrincipal(c){
+  registrarCampanha(c);
+  var preco=c.precoPromo!=null?c.precoPromo:c.precoNormal;
+  return '<article class="card campanha camp-principal">'
+    +'<div class="meta-row" style="margin-top:0"><span class="seal campanha">Campanha/meta</span>'+htmlSelo(c.seguranca)
+    +'<span class="seal cat">Item principal buscado</span></div>'
+    +'<h3>'+escapar(c.nome)+'</h3>'
+    +(c.marca||c.apresentacao?'<p class="desc">'+escapar([c.marca,c.apresentacao].filter(Boolean).join(" · "))+'</p>':"")
+    +(c.caracteristicas?'<p class="desc">'+escapar(c.caracteristicas)+'</p>':"")
+    +(c.mecanica?'<p class="desc"><strong>Mecânica conferida:</strong> '+escapar(c.mecanica)+'</p>':"")
+    +(c.validadeFim?'<p class="desc"><strong>Validade conferida:</strong> até '+dataBR(c.validadeFim)+'</p>':"")
+    +'<div class="reason"><b>Uso interno:</b> este item de campanha só está aqui porque corresponde ao que o cliente buscou. '
+    +'Confira a receita válida, a posologia, alergias, interações e duplicidade, faça a retenção quando exigida e chame o farmacêutico na dúvida. '
+    +'Não sugira substituição nem apresente a campanha como motivo para comprar.</div>'
     +'<div class="card-foot"><div class="price" style="font-size:1rem">'
     +(c.precoNormal!=null&&c.precoPromo!=null&&c.precoNormal>c.precoPromo?'<span class="price-old">'+reais(c.precoNormal)+'</span>':"")
     +reais(preco)+'<small>preço conferido no material da campanha</small></div>'
@@ -1355,6 +1483,12 @@ function apoioVenda(c){
   };
 }
 function htmlApoioVenda(c){
+  if(c.seguranca==="receita")
+    return '<details class="apoio"><summary>Conferência para você (uso interno)</summary><dl>'
+      +'<dt>Como este item aparece</dt><dd>Só como item principal, quando o cliente busca/apresenta receita deste item ou princípio ativo. Nunca como complemento ou “leve também”.</dd>'
+      +'<dt>Antes de dispensar</dt><dd>Confira a receita válida (paciente, medicamento, concentração, quantidade e posologia), alergias, interações e duplicidade; faça a retenção da receita quando exigida.</dd>'
+      +'<dt>Quando chamar o farmacêutico</dt><dd>Se faltar receita, houver divergência de dose/apresentação ou qualquer dúvida clínica. Não sugira substituição e não prometa cura.</dd>'
+      +'</dl></details>';
   var a=apoioVenda(c);
   return '<details class="apoio"><summary>Apoio de venda para você (uso interno)</summary><dl>'
     +'<dt>Com o que combina</dt><dd>'+escapar(a.combina)+'</dd>'
@@ -1381,7 +1515,10 @@ function renderCampanhas(){
       +'<div class="camp-meta"><span class="seal campanha">Campanha/meta</span>'+htmlSelo(c.seguranca)
       +'<span class="seal cat">'+escapar(INTENCOES[c.intencao]||c.intencao)+'</span>'
       +(vencida?'<span class="seal receita">Vencida em '+dataBR(c.validadeFim)+'</span>'
-        :c.ativa?'<span class="seal mip">Ativa nas sugestões</span>':'<span class="seal cat">Pausada</span>')
+        :!c.ativa?'<span class="seal cat">Pausada</span>'
+        :c.seguranca==="receita"?'<span class="seal confirmar">Ativa — só como item principal buscado</span>'
+        :(c.seguranca==="confirmar"||!c.seguranca)?'<span class="seal confirmar">Ativa — não sugere até confirmar</span>'
+        :'<span class="seal mip">Ativa nas sugestões</span>')
       +(!vencida&&dias!=null&&dias<=3?'<span class="seal confirmar">Vence em '+dias+' dia(s)</span>':"")
       +'</div>'
       +'<p>'+escapar([c.marca,c.apresentacao,c.ean?"EAN/código "+c.ean:""].filter(Boolean).join(" · "))+'</p>'
@@ -1486,11 +1623,11 @@ function abrirRevisao(valores, info, metodo){
         return '<option value="'+k+'"'+(valor===k?" selected":"")+'>'+escapar(INTENCOES[k])+'</option>';
       }).join("")+'</select>';
     }else if(campo.type==="select-seguranca"){
-      var opcoes=[["confirmar","Confirmar com o farmacêutico (não sugere até confirmar)"],
+      var opcoes=[["confirmar","Confirmar prescrição com o farmacêutico (não sugere até confirmar)"],
         ["cuidado","Cuidado pessoal (não medicamentoso)"],
         ["suplemento","Suplemento alimentar"],
         ["mip","Medicamento isento de prescrição (confirmado no material/bula)"],
-        ["receita","Requer prescrição (nunca sugere como complemento)"]];
+        ["receita","Precisa de prescrição (só como item principal buscado, nunca como complemento)"]];
       html+='<select aria-label="'+escapar(campo.label)+'" id="camp-'+campo.k+'">'+opcoes.map(function(o){
         return '<option value="'+o[0]+'"'+(valor===o[0]?" selected":"")+'>'+escapar(o[1])+'</option>';
       }).join("")+'</select>';
@@ -1563,9 +1700,9 @@ function atualizarAlertasRevisao(){
   if(v.precoNormal!=null && v.precoPromo!=null && v.precoPromo>=v.precoNormal)
     alertas.push({msg:"Preço promocional maior ou igual ao normal — possível divergência de leitura. Confira no material.",tipo:"warn"});
   if(v.seguranca==="confirmar")
-    alertas.push({msg:"Segurança como “confirmar com o farmacêutico”: a campanha pode ser salva, mas não será sugerida até você confirmar o tipo do item.",tipo:"warn"});
+    alertas.push({msg:"Segurança como “confirmar prescrição com o farmacêutico”: a campanha pode ser salva, mas não será sugerida até você confirmar o tipo do item.",tipo:"warn"});
   if(v.seguranca==="receita")
-    alertas.push({msg:"Item com prescrição: nunca será sugerido como complemento. Fica cadastrado só para controle da meta.",tipo:"warn"});
+    alertas.push({msg:"Item que precisa de prescrição: nunca será sugerido como complemento nem para aumentar ticket. Só aparece como item principal se o cliente buscar/apresentar receita deste item ou princípio ativo, com conferência da receita antes de dispensar.",tipo:"warn"});
   box.innerHTML=alertas.map(function(a){
     return '<div class="review-alert '+a.tipo+'">'+escapar(a.msg)+'</div>';
   }).join("");
@@ -1601,7 +1738,10 @@ function salvarRevisao(ativar){
   salvarCampanhas(); renderCampanhas(); renderLista(); marcarBotoes();
   document.getElementById("reviewArea").innerHTML=
     '<div class="review-alert ok" style="margin-top:1.2rem">Campanha “'+escapar(campanha.nome)+'” '
-    +(ativar?"ativada e já influenciando as sugestões (quando combina e é segura).":"salva sem ativar — ative quando conferir tudo.")
+    +(ativar?(campanha.seguranca==="receita"
+        ?"ativada — aparece só como item principal quando o cliente buscar/apresentar receita deste item ou princípio ativo."
+        :"ativada e já influenciando as sugestões (quando combina e é segura).")
+      :"salva sem ativar — ative quando conferir tudo.")
     +'</div>';
   rascunho=null;
   document.getElementById("campList").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1758,12 +1898,15 @@ function extrairCampos(texto){
   /* intenção e segurança a partir do texto */
   valores.intencao=detectarIntencao(valores.nome||"",[],texto.slice(0,400));
   info.intencao={confianca:"baixa",origem:"categoria sugerida pelo nome/texto — confira"};
-  if(textoN.indexOf("isento de prescricao")>-1){
+  if(/(nao isento de prescricao|nao e isento|venda sob prescricao|sob prescricao medica|tarja vermelha|tarja preta|retencao de receita)/.test(textoN)){
+    valores.seguranca="receita";
+    info.seguranca={confianca:"media",origem:"material indica prescrição/tarja/retenção — confirme na bula"};
+  }else if(textoN.indexOf("isento de prescricao")>-1){
     valores.seguranca="mip";
     info.seguranca={confianca:"media",origem:"material cita “isento de prescrição” — confirme na bula"};
-  }else if(/(venda sob prescricao|tarja vermelha|tarja preta|antibiotico)/.test(textoN)){
+  }else if(/antibiotico/.test(textoN)){
     valores.seguranca="receita";
-    info.seguranca={confianca:"media",origem:"material indica prescrição/tarja — confirme na bula"};
+    info.seguranca={confianca:"media",origem:"material cita antibiótico — confirme a prescrição na bula"};
   }else{
     info.seguranca={confianca:"nao",origem:"tipo do item não identificado no arquivo — confirme antes de sugerir"};
   }
@@ -1976,7 +2119,7 @@ function htmlCardReal(p, motivo){
     +(p.imagemLocal?'<img class="prod-img" src="'+escapar(p.imagemLocal)+'" alt="Foto de '+escapar(p.nome)+'" loading="lazy">'
       :'<div class="prod-icon blue">'+icone("pill")+'</div>')
     +'<h3>'+escapar(p.nome)+'</h3>'
-    +'<div class="meta-row" style="margin-top:0">'+htmlSelo(p.selo)
+    +'<div class="meta-row" style="margin-top:0">'+htmlSelo(p.selo,p.detalhes)
     +(p.categoria?'<span class="seal cat">'+escapar(p.categoria)+'</span>':"")+'</div>'
     +(descricaoLimpa(p)?'<p class="desc">'+escapar(descricaoLimpa(p))+'</p>':"")
     +'<div class="reason"><b>Combina porque</b> '+escapar(motivo)+'</div>'
@@ -2002,7 +2145,9 @@ function renderReal(produto, outros, termo){
   var intencao=detectarIntencao(produto.nome,produto.categorias,termo);
   var pitch=(TEXTOS[intencao]||TEXTOS["primeiros-socorros"]||TEXTOS.geral||"")
     .replace("{nome}","<strong>"+escapar(nomeCurtoReal(produto,termo))+"</strong>");
-  var avaliacao=avaliarCampanhas(intencao,produto.nome,produto.principioAtivo);
+  var avaliacao=avaliarCampanhas(intencao,produto.nome,produto.principioAtivo,termo);
+  var principalHtml=(avaliacao.principal||[]).map(function(s){ return htmlCardCampanhaPrincipal(s.campanha); }).join("");
+  var orientacaoHtml=htmlOrientacaoPrescricao(produto.selo);
   var complementos=(COMPLEMENTOS[intencao]||COMPLEMENTOS.geral)
     .filter(function(c){ return !jaEhEsseItem(produto.nome,c.termo); })
     .slice(0,4);
@@ -2014,7 +2159,7 @@ function renderReal(produto, outros, termo){
     +'<div class="eyebrow">Produto buscado · Drogaria Venâncio</div>'
     +'<h2>'+escapar(produto.nome)+'</h2>'
     +(descricaoLimpa(produto)?'<p>'+escapar(descricaoLimpa(produto))+'</p>':"")
-    +'<div class="meta-row">'+htmlSelo(produto.selo)
+    +'<div class="meta-row">'+htmlSelo(produto.selo,produto.detalhes)
     +(produto.marca?'<span class="seal cat">'+escapar(produto.marca)+'</span>':"")
     +(produto.categoria?'<span class="seal cat">'+escapar(produto.categoria)+'</span>':"")
     +htmlDisponibilidade(produto)+'</div>'
@@ -2023,9 +2168,14 @@ function renderReal(produto, outros, termo){
     +'<div class="searched-side">'+htmlPrecoReal(produto)
     +'<button type="button" class="btn-add" data-add="'+produto.id+'"></button></div>'
     +'</article>'
-    +'<div class="pitch"><div class="pitch-kicker">Para apresentar ao cliente</div><p>'+pitch+'</p></div>'
-    +'<div class="sugg-head"><h2>Complete o cuidado</h2>'
-    +'<span>'+(avaliacao.sugeridas.length?"Campanha primeiro, depois complementos seguros":"Sugestões complementares seguras, sem duplicar princípio ativo")+'</span></div>'
+    +principalHtml
+    +(orientacaoHtml
+      ? orientacaoHtml
+      : '<div class="pitch"><div class="pitch-kicker">Para apresentar ao cliente</div><p>'+pitch+'</p></div>')
+    +'<div class="sugg-head"><h2>'+(orientacaoHtml?"Complementos seguros (opcional)":"Complete o cuidado")+'</h2>'
+    +'<span>'+(orientacaoHtml
+        ?"Só itens isentos de prescrição ou de cuidado pessoal, sem duplicar princípio ativo — ofereça só se fizer sentido, sem condicionar à dispensação do item principal"
+        :avaliacao.sugeridas.length?"Campanha primeiro, depois complementos seguros":"Sugestões complementares seguras, sem duplicar princípio ativo")+'</span></div>'
     +'<div class="grid" id="suggGrid">'
     +avaliacao.sugeridas.map(function(s){ return htmlCardCampanha(s.campanha); }).join("")
     +'<div class="loading" id="suggLoading" style="grid-column:1/-1"><div class="spinner"></div>Buscando complementos na Venâncio…</div>'
@@ -2033,8 +2183,8 @@ function renderReal(produto, outros, termo){
     +htmlNotaCampanhasNaoSugeridas(avaliacao.naoSugeridas)
     +'<div class="alert">'+icone("alert")
     +'<p><strong>Confira a bula e fale com o farmacêutico</strong> se o cliente usa outros medicamentos, está grávida, amamentando ou se os sintomas persistirem. '
-    +(produto.selo==="receita"?"O item buscado consta como <strong>requer prescrição</strong> nos dados da loja: só dispense com receita válida. ":"")
-    +(produto.selo==="confirmar"?"Não deu para confirmar isenção de prescrição do item buscado nos dados da loja — confirme antes de dispensar. ":"")
+    +(produto.selo==="receita"?"O item buscado <strong>precisa de prescrição</strong> segundo os dados da fonte: só dispense com receita válida conferida, com retenção quando exigida, e chame o farmacêutico na dúvida. ":"")
+    +(produto.selo==="confirmar"?"Não deu para confirmar isenção de prescrição do item buscado nos dados da fonte — <strong>confirmar prescrição com o farmacêutico</strong> antes de dispensar. ":"")
     +'As sugestões são complementos de cuidado, não substituem tratamento nem orientação profissional.</p></div>';
 
   if(outros && outros.length){
@@ -2044,7 +2194,7 @@ function renderReal(produto, outros, termo){
           +(o.imagemLocal?'<img src="'+escapar(o.imagemLocal)+'" alt="">':"")
           +'<span class="outro-main"><span class="outro-name">'+escapar(o.nome)+'</span><br>'
           +'<span class="outro-sub">'+escapar([o.marca,o.categoria].filter(Boolean).join(" · "))+'</span></span>'
-          +htmlSelo(o.selo)
+          +htmlSelo(o.selo,o.detalhes)
           +'<span class="price" style="font-size:1rem">'+reais(o.preco)+'</span></button>';
       }).join("")+'</div>';
   }
@@ -2081,7 +2231,7 @@ function renderReal(produto, outros, termo){
     }).map(function(r){ return htmlCardReal(r.prod,r.c.motivo); }).join("");
     if(cards){
       grid.insertAdjacentHTML("beforeend",cards);
-    }else if(!avaliacao.sugeridas.length){
+    }else if(!avaliacao.sugeridas.length && !(avaliacao.principal||[]).length){
       grid.innerHTML='<div class="empty" style="grid-column:1/-1"><h2>Sem complemento seguro para sugerir agora</h2>'
         +'<p>Não encontrei complemento seguro e complementar no catálogo consultado. Melhor não forçar venda: ofereça orientação e chame o farmacêutico se houver dúvida.</p></div>';
     }
@@ -2096,6 +2246,7 @@ function porIdDemo(id){
 }
 function seloDemo(p){
   if(p.tipo==="MIP") return '<span class="seal mip">'+icone("check")+'Isento de prescrição</span>';
+  if(p.tipo==="RECEITA") return htmlSelo("receita",p.detalhes||[]);
   return '<span class="seal care">Cuidado pessoal</span>';
 }
 function pontuarDemo(p,termo){
@@ -2132,12 +2283,13 @@ function sugestoesDemo(p){
 }
 function registrarDemo(p){
   registrar({id:"demo-"+p.id,nome:p.nome+" (demonstrativo)",preco:p.preco,link:"",
+    selo:p.tipo==="MIP"?"mip":p.tipo==="RECEITA"?"receita":"cuidado",detalhes:p.detalhes||[],
     fonteLabel:"preço fictício da base demonstrativa"});
 }
 function renderDemo(p,alternativas,termo){
   registrarDemo(p);
   var intencao=p.categoria;
-  var avaliacao=avaliarCampanhas(intencao,p.nome,"");
+  var avaliacao=avaliarCampanhas(intencao,p.nome,"",termo);
   var texto=(TEXTOS[p.categoria]||"").replace("{nome}","<strong>"+escapar(p.nome.split(" — ")[0].toLowerCase())+"</strong>");
   var sugestoes=sugestoesDemo(p);
   sugestoes.forEach(function(s){ registrarDemo(s.produto); });
@@ -2148,7 +2300,9 @@ function renderDemo(p,alternativas,termo){
     +'<div class="meta-row">'+seloDemo(p)+'<span class="seal cat">'+escapar(CATEGORIAS[p.categoria].rotulo)+'</span></div></div>'
     +'<div class="searched-side"><div class="price">'+reais(p.preco)+'<small>preço fictício de protótipo</small></div>'
     +'<button type="button" class="btn-add" data-add="demo-'+p.id+'"></button></div></article>'
-    +'<div class="pitch"><div class="pitch-kicker">Para apresentar ao cliente</div><p>'+texto+'</p></div>'
+    +(avaliacao.principal||[]).map(function(s){ return htmlCardCampanhaPrincipal(s.campanha); }).join("")
+    +(p.tipo==="RECEITA"?htmlOrientacaoPrescricao("receita")
+      :'<div class="pitch"><div class="pitch-kicker">Para apresentar ao cliente</div><p>'+texto+'</p></div>')
     +'<div class="sugg-head"><h2>Complete o cuidado</h2><span>Sugestões da base demonstrativa — sem duplicar princípio ativo</span></div>'
     +'<div class="grid">'
     +avaliacao.sugeridas.map(function(s){ return htmlCardCampanha(s.campanha); }).join("")
@@ -2388,7 +2542,10 @@ document.getElementById("btnCopy").addEventListener("click",function(){
   if(!ids.length) return;
   var linhas=ids.map(function(id){
     var p=registro[id];
-    return lista[id]+"x "+p.nome+" — "+reais((p.preco||0)*lista[id])+(p.link?"\n   "+p.link:"");
+    return lista[id]+"x "+p.nome+" — "+reais((p.preco||0)*lista[id])
+      +(p.selo==="receita"?"\n   EXIGE RECEITA — conferir receita válida e retenção, quando exigida, antes de dispensar.":"")
+      +(p.selo==="confirmar"?"\n   Confirmar prescrição com o farmacêutico antes de dispensar.":"")
+      +(p.link?"\n   "+p.link:"");
   });
   var total=ids.reduce(function(s,id){ return s+(registro[id].preco||0)*lista[id]; },0);
   var texto="Lista do cliente (apoio ao balcão — não é carrinho oficial nem reserva)\n"
