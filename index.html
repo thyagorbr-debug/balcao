@@ -357,12 +357,46 @@
     .ac-action{display:none}
     .result-alert{font-size:.96rem}
   }
+  /* ficha clínica: informação primeiro, preço secundário */
+  .med-ficha{background:var(--surface);border:2px solid #bfe3da;border-radius:22px;box-shadow:var(--shadow);padding:1.25rem;margin-bottom:1.15rem}
+  .med-ficha.rx{border-color:#f0b8b2}
+  .med-ficha-top{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+  .med-ficha-main{flex:1;min-width:min(100%,280px)}
+  .med-ficha h2{font-size:clamp(1.45rem,3vw,2rem);margin:.2rem 0 .35rem}
+  .med-pa{color:var(--muted);margin:0;font-size:1rem}
+  .med-pa strong{color:#33514d}
+  .med-status{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.75rem}
+  .med-aviso{margin-top:1rem;background:var(--amber-soft);border:1px solid #eed9a8;color:#5c430a;border-radius:13px;padding:.8rem 1rem;font-size:.94rem}
+  .med-aviso strong{color:#4a3505}
+  .med-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-top:1rem}
+  .med-bloco{border:1px solid var(--line);border-radius:15px;padding:1rem;background:#fbfdfc;min-width:0}
+  .med-bloco.posologia{grid-column:1/-1;background:var(--teal-soft);border-color:#bfe3da}
+  .med-bloco h3{font-size:1rem;margin-bottom:.5rem;color:var(--teal-dark)}
+  .med-bloco p{margin:0;color:#244743}
+  .med-bloco ul{margin:0;padding-left:1.15rem;display:grid;gap:.35rem;color:#244743}
+  .med-pendente{background:#fffaf0;border-color:#eed9a8}
+  .med-pendente h3{color:var(--amber)}
+  .med-acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+  .med-acoes .btn{text-decoration:none}
+  .med-fonte{margin-top:.75rem;font-size:.88rem;color:var(--muted)}
+  .med-frase{margin-top:1rem}
+  .preco-secundario{font-size:.86rem;color:var(--muted);font-weight:650;line-height:1.35}
+  .preco-secundario strong{color:#33514d;font-size:.95rem}
+  .card .prod-img{height:104px}
+  .list-total .total-val{font-size:1rem}
+  .coverage-note{background:var(--blue-soft);border:1px solid #c4dcf2;color:#0f3d66;border-radius:14px;padding:.85rem 1rem;margin-top:1rem;font-size:.93rem}
+  @media (max-width:700px){
+    .med-ficha{padding:1rem;border-radius:18px}
+    .med-grid{grid-template-columns:minmax(0,1fr)}
+    .med-bloco.posologia{grid-column:auto}
+    .med-acoes .btn{flex:1 1 100%;justify-content:center;text-align:center}
+  }
   .hidden,[hidden]{display:none !important}
 </style>
 </head>
 <body>
 
-<div class="strip">Indicados buscados na Drogaria Venâncio · reserva interna se o site bloquear a consulta</div>
+<div class="strip">Ficha do medicamento e posologia de bula · indicados isentos abaixo · Google/Venâncio só para conferência</div>
 
 <header class="hero">
   <div class="wrap hero-inner">
@@ -372,12 +406,12 @@
       </div>
       <div>
         <div class="brand-name">Busca Inteligente do Balcão</div>
-        <div class="brand-sub">Indicados na Venâncio · somente isentos/cuidado pessoal</div>
+        <div class="brand-sub">Informação de balcão · posologia · o que pode indicar junto</div>
       </div>
     </div>
 
-    <h1>O que o cliente pediu? <span class="accent">Veja o que pode indicar junto.</span></h1>
-    <p class="lede">Digite o medicamento ou produto. Logo abaixo aparecem, na hora, somente produtos isentos de prescrição ou de cuidado pessoal que você pode indicar junto — buscados na Drogaria Venâncio, sem outro medicamento com prescrição e sem duplicar princípio ativo.</p>
+    <h1>Qual medicamento o cliente pediu? <span class="accent">Veja a ficha e o que pode indicar.</span></h1>
+    <p class="lede">Digite o nome ou o princípio ativo. A página mostra primeiro para que serve, apresentações, posologia usual da bula, alertas e interações; depois, somente complementos isentos/cuidado pessoal que podem ser indicados junto, sem duplicar princípio ativo.</p>
 
     <div class="searchbox">
       <form class="search-row" id="searchForm" autocomplete="off">
@@ -391,8 +425,8 @@
       </form>
       <div class="autocomplete" id="autocomplete" role="listbox" aria-label="Sugestões de busca"></div>
     </div>
-    <div class="source-pill">Busca dos indicados na Venâncio, com reserva interna datada</div>
-    <p class="source-note">Os cartões locais aparecem primeiro; em seguida a página tenta consultar os indicados na Venâncio e mostra foto, preço e disponibilidade retornados, com a fonte no cartão. Se o site bloquear a leitura, ela avisa e usa a consulta registrada de 14/12/2026 ou a base interna. Item com prescrição não vira cartão de venda: só alerta curto e, abaixo, os isentos que você pode indicar.</p>
+    <div class="source-pill">Posologia geral de bula — vale a prescrição e o farmacêutico</div>
+    <p class="source-note">A ficha não é recomendação personalizada e não substitui receita, bula da apresentação dispensada nem orientação do farmacêutico. Preço/estoque ficam secundários nos complementos. A busca no Google pelo nome + Drogaria Venâncio é apenas um atalho de conferência; os resultados do Google não são raspados nem usados como fonte clínica.</p>
 
     <div class="quick" aria-label="Exemplos rápidos">
       <span class="quick-label">Testar com:</span>
@@ -422,10 +456,10 @@
         <h2>Lista do cliente</h2>
         <span class="count-badge" id="listCount">0</span>
       </div>
-      <p class="list-note">Só entram itens isentos de prescrição ou de cuidado pessoal. A lista não reserva estoque: confira a fonte do preço no item e confirme preço e estoque na loja.</p>
+      <p class="list-note">Só entram complementos isentos de prescrição ou de cuidado pessoal. A lista não reserva estoque; preço, quando exibido, é secundário e deve ser confirmado na loja.</p>
       <div id="listBody"></div>
       <div class="list-total" id="listTotal" hidden>
-        <span>Total pelos preços exibidos</span>
+        <span>Total secundário pelos preços exibidos</span>
         <span class="total-val" id="totalVal">conferir na loja</span>
       </div>
       <button class="btn-copy" id="btnCopy" disabled>Copiar lista</button>
@@ -464,27 +498,27 @@
 <section class="arch-sec">
   <div class="wrap">
     <h2>Como a busca funciona</h2>
-    <p class="intro">Você digita, os cartões indicáveis aparecem logo abaixo e a página tenta enriquecê-los com produtos reais da Drogaria Venâncio, sem apagar o que já está na tela.</p>
+    <p class="intro">Você digita e a ficha clínica local aparece primeiro. Abaixo dela ficam os complementos isentos; a Venâncio e o Google servem como conferência, não como fonte da posologia.</p>
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
-        <h3>Reconhecimento local primeiro</h3>
-        <p>A base interna reconhece marca, princípio ativo, grafias comuns e categoria, e define quais complementos isentos fazem sentido para aquela compra.</p>
+        <h3>Ficha e posologia primeiro</h3>
+        <p>A base reconhece 103 medicamentos e mostra classe, indicação geral, apresentações, posologia verificada quando houver, alertas, interações e armazenamento. Sem verificação, ela diz para confirmar na bula/farmacêutico.</p>
       </div>
       <div class="step">
         <div class="num">2</div>
-        <h3>Indicados buscados na Venâncio</h3>
-        <p>Depois de uma pequena espera ao digitar, a página consulta esses indicados no catálogo público da Venâncio, um termo por vez e com cache curto. Quando responde, o cartão mostra foto, marca, preço, disponibilidade retornada e “Ver na Venâncio”.</p>
+        <h3>Pode indicar junto</h3>
+        <p>Depois da ficha, aparecem somente complementos isentos/cuidado pessoal seguros, sem duplicar princípio ativo. A página tenta enriquecer esses cartões na Venâncio; foto e disponibilidade ajudam a conferir, e o preço fica pequeno.</p>
       </div>
       <div class="step">
         <div class="num">3</div>
-        <h3>Reserva honesta se bloquear</h3>
-        <p>A Venâncio pode bloquear a leitura direta do navegador. Nesse caso a página avisa, usa a consulta registrada de 14/12/2026 quando o complemento existe nela e, fora dela, a base interna — sem fingir preço ou estoque ao vivo. Intermediário próprio (ex.: Worker) não está configurado nesta versão; nenhum proxy público é usado.</p>
+        <h3>Google só como conferência</h3>
+        <p>O botão abre a pesquisa pronta “nome do medicamento Drogaria Venâncio” em outra guia. A página não raspa resultados do Google, não copia preço do índice e não usa essa busca para decidir dose, indicação ou segurança.</p>
       </div>
       <div class="step">
         <div class="num">4</div>
-        <h3>Só isentos, campanhas e lista</h3>
-        <p>Medicamento com prescrição não vira cartão de venda. Retorno com prescrição, retenção, tarja, antibiótico, duplicidade ou empilhamento é filtrado. Campanha segura conferida por você pode entrar primeiro, e a lista reúne apenas itens isentos/cuidado pessoal.</p>
+        <h3>Segurança, campanhas e lista</h3>
+        <p>Medicamento com prescrição ganha ficha informativa, não cartão de venda. Complemento com prescrição, retenção, tarja, antibiótico, duplicidade ou empilhamento é filtrado. Campanha segura conferida por você continua podendo aparecer, e a lista reúne apenas itens isentos/cuidado pessoal.</p>
       </div>
     </div>
   </div>
@@ -492,8 +526,8 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>Ferramenta interna de apoio ao balcão — protótipo independente.</strong> Os indicados são buscados na Drogaria Venâncio; quando o site bloqueia a consulta, a página mostra a consulta registrada de 14/12/2026 ou a base interna, sempre com a fonte no cartão. Confirme preço e estoque na loja.</p>
-    <p><strong>Uso responsável:</strong> medicamento que precisa de prescrição só é dispensado com receita válida conferida, com retenção quando exigida — na dúvida, chame o farmacêutico e não sugira substituição. As indicações abaixo da busca são complementos isentos de cuidado/conveniência; não substituem orientação profissional, não fazem diagnóstico e não prometem cura.</p>
+    <p><strong>Ferramenta interna de apoio ao balcão — protótipo independente.</strong> A prioridade é informação do medicamento e posologia geral de bula. Complementos podem ser conferidos na Venâncio/Google; preço e estoque são secundários e devem ser confirmados na loja.</p>
+    <p><strong>Uso responsável:</strong> posologia exibida é informação geral da bula, não recomendação para um cliente específico. Vale a prescrição, a apresentação dispensada e a orientação do farmacêutico. Medicamento com prescrição só é dispensado com receita válida conferida, com retenção quando exigida; não sugira substituição, diagnóstico ou cura.</p>
   </div>
 </footer>
 
@@ -1303,6 +1337,217 @@ function encontrarMedicamento(termo, minScore){
   if(minScore && pontuarMedicamento(achados[0],normalizar(termo))<minScore) return null;
   return achados[0];
 }
+/* ============================================================
+   FICHAS CLÍNICAS DE BALCÃO
+   - FICHAS_CLASSE cobre todos os 103 medicamentos reconhecidos
+     com orientação geral da classe, sem inventar dose.
+   - FICHAS_MED traz posologia específica somente onde o esquema
+     foi conferido em bula do paciente/profissional ou reprodução
+     identificada da bula. Fora daqui, a tela mostra
+     "Posologia: confirmar na bula/farmacêutico".
+   Posologia é informação geral: vale a prescrição, a apresentação
+   dispensada e a orientação do farmacêutico.
+   ============================================================ */
+var FICHAS_CLASSE={
+  "glp1":{para:"Medicamentos injetáveis da família GLP-1/GIP usados, conforme a bula de cada produto, no diabetes tipo 2 e/ou no controle crônico do peso; alguns têm outras indicações aprovadas. Não são intercambiáveis entre si.",
+    apresentacoes:"Canetas/sistemas de aplicação subcutânea em doses próprias de cada produto. Confira nome, dose e quantidade exatamente como prescritos.",
+    alertas:["Gravidez, planejamento de gravidez ou amamentação: farmacêutico/médico antes de dispensar.","Histórico de pancreatite, doença da vesícula, gastroparesia ou sintomas gastrointestinais importantes.","Dor abdominal intensa/persistente, vômitos repetidos ou sinais de desidratação exigem avaliação médica."],
+    interacoes:["Insulina ou sulfonilureia podem aumentar o risco de hipoglicemia; ajuste só pelo médico.","O esvaziamento gástrico mais lento pode afetar medicamentos orais; contraceptivo oral merece conferência específica na bula/farmacêutico."],
+    armazenamento:"Em geral, geladeira entre 2°C e 8°C, sem congelar e protegido da luz; após aberto/em uso, vale o prazo e a temperatura da bula da apresentação."},
+  "glp1-oral":{para:"GLP-1 oral para diabetes tipo 2 em adultos, conforme a bula, quando dieta/exercício e/ou outros tratamentos não bastam.",
+    apresentacoes:"Comprimidos orais em doses próprias do produto; não substituir por GLP-1 injetável nem somar dois comprimidos para montar dose.",
+    alertas:["Gravidez/amamentação, pancreatite, vesícula e sintomas gastrointestinais importantes pedem farmacêutico/médico.","Não é insulina e não serve para tratar emergência de glicemia."],
+    interacoes:["Insulina/sulfonilureia: risco de hipoglicemia.","Outros medicamentos orais devem respeitar o intervalo de jejum da bula."],
+    armazenamento:"Temperatura ambiente conforme a bula, longe de umidade e calor; manter na embalagem original."},
+  "insulina":{para:"Tratamento do diabetes conforme tipo, concentração e esquema prescritos. Tipos de insulina têm início/duração diferentes e não são intercambiáveis por conta própria.",
+    apresentacoes:"Canetas, refis e frascos de tipos/concentrações diferentes. Confira tipo, concentração, validade e dispositivo exatamente como prescritos.",
+    alertas:["Hipoglicemia pode ser grave: técnica, alimentação, álcool, exercício e outros medicamentos precisam de orientação profissional.","Não trocar tipo/concentração, não compartilhar caneta/agulha e não ajustar dose no balcão."],
+    interacoes:["Álcool, betabloqueadores, sulfonilureias, GLP-1 e muitos outros medicamentos podem alterar glicemia ou mascarar sintomas."],
+    armazenamento:"Estoque fechado em geral entre 2°C e 8°C, sem congelar; em uso, seguir temperatura e prazo após aberto da bula."},
+  "diabetes":{para:"Medicamento oral para diabetes, conforme indicação e esquema da prescrição/bula. A escolha e o ajuste dependem de glicemia, rim, fígado, idade e outros medicamentos.",
+    apresentacoes:"Comprimidos de liberação imediata ou prolongada e associações. Liberação prolongada não é igual à comum; confira a apresentação prescrita.",
+    alertas:["Função renal/hepática, gravidez, infecção, desidratação e exame com contraste podem mudar a conduta.","Sintoma de hipoglicemia, principalmente com insulina/sulfonilureia, pede orientação imediata."],
+    interacoes:["Álcool, contraste iodado, diuréticos, corticoides e outros antidiabéticos exigem conferência."],
+    armazenamento:"Temperatura ambiente conforme a bula, longe de umidade e calor."},
+  "uso-continuo":{para:"Uso contínuo para pressão, coração, colesterol ou prevenção cardiovascular, conforme o princípio ativo e a prescrição. Não suspender nem trocar por conta própria.",
+    apresentacoes:"Comprimidos/cápsulas em doses variadas e associações. Confira duplicidade do mesmo princípio ativo em combinações.",
+    alertas:["Gravidez, pressão muito baixa, tontura/desmaio, inchaço, tosse persistente, dor muscular importante ou sangramento pedem farmacêutico/médico.","Função renal, potássio, fígado e idade podem exigir ajuste médico."],
+    interacoes:["Anti-inflamatórios, diuréticos, outros anti-hipertensivos, anticoagulantes/antiagregantes, suplementos e álcool podem interagir conforme o medicamento."],
+    armazenamento:"Temperatura ambiente conforme a bula, longe de umidade e calor; manter na embalagem original."},
+  "antibiotico":{para:"Antibiótico para infecção bacteriana diagnosticada/prescrita. Não trata gripe/resfriado viral e não deve ser reutilizado de sobra ou compartilhado.",
+    apresentacoes:"Cápsulas/comprimidos e suspensões orais em concentrações diferentes. Suspensão precisa de preparo, medida e prazo após preparo conforme a bula.",
+    alertas:["Alergia a antibiótico, reação na pele, falta de ar, diarreia importante/sangue ou piora exigem atendimento/farmacêutico.","Confira dose, intervalo, duração, quantidade e validade da receita; retenção é obrigatória."],
+    interacoes:["Anticoagulantes, anticoncepcionais, antiácidos, minerais, álcool e outros medicamentos podem interagir conforme o antibiótico."],
+    armazenamento:"Conforme a bula; suspensão preparada pode exigir geladeira e tem prazo curto após o preparo."},
+  "dor-rx":{para:"Dor/inflamação ou dor neuropática conforme o princípio ativo e a prescrição. Não empilhar analgésico/anti-inflamatório para reforçar efeito.",
+    apresentacoes:"Comprimidos/cápsulas e outras formas em doses variadas. Dose maior e uso prolongado mudam o risco e exigem prescrição conferida.",
+    alertas:["Úlcera/sangramento, rim, pressão/coração, asma/alergia a anti-inflamatório, gravidez e idade avançada aumentam o risco.","Sonolência, tontura e dependência podem ocorrer com alguns itens; álcool e sedativos pioram o risco."],
+    interacoes:["Anticoagulantes/antiagregantes, antidepressivos, corticoides, diuréticos, anti-hipertensivos, álcool e sedativos exigem conferência."],
+    armazenamento:"Temperatura ambiente conforme a bula, longe de umidade, calor e alcance de crianças."},
+  "gastrico":{para:"Refluxo, úlcera, esofagite ou sintomas gástricos conforme o medicamento e a prescrição. Sintoma persistente não deve ser mascarado por automedicação.",
+    apresentacoes:"Cápsulas/comprimidos em doses e liberações diferentes. Confira horário em relação às refeições na bula/prescrição.",
+    alertas:["Vômito com sangue, fezes pretas, perda de peso, dificuldade para engolir, dor intensa ou sintoma persistente exigem avaliação médica.","Uso prolongado pode exigir acompanhamento e revisão da necessidade."],
+    interacoes:["Pode alterar absorção/efeito de outros medicamentos; confira anticoagulantes, antifúngicos, ferro, levotiroxina e tratamentos contínuos."],
+    armazenamento:"Temperatura ambiente conforme a bula, longe de umidade e calor."},
+  "tireoide":{para:"Reposição de hormônio da tireoide ou supressão de TSH conforme prescrição e exames. Marca e dose não devem ser trocadas sem médico/farmacêutico.",
+    apresentacoes:"Comprimidos em microgramas (mcg) com muitas doses próximas. Confira mcg, marca e quantidade com atenção redobrada.",
+    alertas:["Palpitação, tremor, dor no peito, falta de ar, gravidez ou doença cardíaca pedem orientação profissional.","Horário e jejum influenciam a absorção; suplementos podem atrapalhar."],
+    interacoes:["Ferro, cálcio, antiácidos, soja, café/alimentos e vários medicamentos podem reduzir absorção ou alterar necessidade."],
+    armazenamento:"Temperatura ambiente conforme a bula, longe de umidade, calor e luz."},
+  "inalatorio":{para:"Asma/DPOC ou rinite conforme dispositivo e medicamento. Resgate e manutenção têm papéis diferentes e não são intercambiáveis.",
+    apresentacoes:"Spray dosimetrado, pó inalatório, nebulização e spray nasal, com doses/dispositivos próprios. Técnica e espaçador importam.",
+    alertas:["Falta de ar, chiado importante, lábios roxos, fala interrompida ou resgate cada vez mais frequente exigem atendimento urgente.","Confira validade, contador/doses restantes e técnica com o farmacêutico."],
+    interacoes:["Betabloqueadores, outros broncodilatadores/corticoides e medicamentos que alteram potássio/coração podem interagir conforme o item."],
+    armazenamento:"Temperatura ambiente conforme a bula; frasco pressurizado longe de calor e nunca perfurar/incinerar."},
+  "controlado":{para:"Tratamento de saúde mental, sono, dor ou outra condição conforme prescrição. Atenda com discrição; não suspender abruptamente nem ajustar dose no balcão.",
+    apresentacoes:"Comprimidos/cápsulas/gotas em doses variadas. Confira receita, retenção quando exigida, quantidade e validade.",
+    alertas:["Sonolência, queda, confusão, piora do humor, pensamento de autoagressão, gravidez ou uso de álcool/sedativos exigem farmacêutico/médico/atendimento.","Alguns itens causam dependência ou síndrome de retirada; suspensão precisa de plano médico."],
+    interacoes:["Álcool, opioides, benzodiazepínicos, anti-histamínicos sedativos, antidepressivos e outros psicotrópicos podem somar sedação ou interações graves."],
+    armazenamento:"Temperatura ambiente conforme a bula, em local seguro e fora do alcance de crianças/adolescentes."},
+  "anticoncepcional":{para:"Prevenção de gravidez conforme composição e esquema prescritos. Não troca marca/composição por conta própria e não protege contra ISTs.",
+    apresentacoes:"Cartelas com esquemas e composições diferentes. Confira nome/composição, número de comprimidos e orientação de pausa/contínuo.",
+    alertas:["Esquecimento, vômito/diarreia, enxaqueca com aura, pressão alta, tabagismo, trombose, cirurgia/imobilização ou suspeita de gravidez pedem farmacêutico/médico.","Atenda com discrição e sem julgamento."],
+    interacoes:["Alguns antibióticos/anticonvulsivantes, fitoterápicos e medicamentos para HIV/hepatite podem reduzir eficácia conforme a composição."],
+    armazenamento:"Temperatura ambiente conforme a bula, longe de umidade e calor."},
+  "corticoide":{para:"Inflamação, alergia grave, doença autoimune ou outra indicação prescrita. Dose e duração fazem parte do tratamento; não repetir nem prolongar por conta própria.",
+    apresentacoes:"Comprimidos, soluções, injetáveis e tópicos em potências diferentes. Confira via, dose, dias e desmame se houver.",
+    alertas:["Diabetes, pressão alta, infecção, úlcera, glaucoma, gravidez e uso prolongado exigem acompanhamento.","Não suspender abruptamente uso prolongado sem orientação médica."],
+    interacoes:["Anti-inflamatórios, anticoagulantes, antidiabéticos, diuréticos, vacinas e outros imunossupressores exigem conferência."],
+    armazenamento:"Temperatura ambiente conforme a bula, longe de umidade e calor."},
+  "alergia":{para:"Alívio de sintomas de rinite alérgica e urticária conforme a bula. Não trata falta de ar nem reação alérgica grave.",
+    apresentacoes:"Comprimidos e xaropes/soluções com idade/peso próprios. Confira apresentação antes de orientar criança.",
+    alertas:["Inchaço de lábios/língua, falta de ar, chiado ou tontura importante exigem atendimento urgente.","Sonolência pode ocorrer; gravidez/amamentação e doença renal/hepática pedem farmacêutico."],
+    interacoes:["Álcool e sedativos podem aumentar sonolência; não empilhar com antigripal/outro antialérgico."],
+    armazenamento:"Temperatura ambiente conforme a bula, longe de umidade e calor."},
+  "geral-med":{para:"Medicamento de prescrição com indicação específica do princípio ativo. A ficha da classe é apoio geral; a bula da apresentação e a receita mandam.",
+    apresentacoes:"Apresentações e doses variam. Confira nome, concentração, forma, quantidade e validade exatamente como prescritos.",
+    alertas:["Alergia, gravidez/amamentação, doença renal/hepática, idade extrema e uso de vários medicamentos pedem farmacêutico.","Não sugira troca, dose, duração ou uso para outra pessoa."],
+    interacoes:["Confira todos os medicamentos, suplementos, álcool e fitoterápicos que o cliente usa antes de dispensar."],
+    armazenamento:"Conforme a bula da apresentação; alguns itens exigem geladeira ou proteção especial."},
+  "dor-febre-mip":{para:"Alívio temporário de dor e febre conforme a bula da apresentação. Dor/febre persistente, intensa ou com sinais de alerta precisa de avaliação.",
+    apresentacoes:"Comprimidos, gotas e outras formas em concentrações diferentes. Confira mg/mL e idade/peso antes de orientar.",
+    alertas:["Não duplicar princípio ativo em antigripais/associações.","Gravidez, doença hepática/renal, alergia, uso de anticoagulante e criança pequena pedem farmacêutico."],
+    interacoes:["Álcool, anticoagulantes e outros analgésicos/antitérmicos exigem conferência conforme o princípio ativo."],
+    armazenamento:"Temperatura ambiente conforme a bula, longe de umidade, calor e alcance de crianças."}
+};
+var FICHAS_MED={
+  "mounjaro":{para:"Diabetes tipo 2, controle crônico do peso e apneia obstrutiva do sono em adultos, conforme critérios da bula; também há uso pediátrico específico no diabetes tipo 2. Sempre com dieta/atividade e prescrição.",
+    apresentacoes:"Solução injetável subcutânea de 2,5 mg, 5 mg, 7,5 mg, 10 mg, 12,5 mg ou 15 mg em 0,5 mL, conforme apresentação.",
+    posologia:["Adultos — diabetes tipo 2/peso/apneia: começar com 2,5 mg 1x/semana; após 4 semanas, aumentar para 5 mg 1x/semana.","Se o médico indicar, aumentos de 2,5 mg com pelo menos 4 semanas na dose atual. Manutenção adulta usual: 5 mg, 10 mg ou 15 mg; máxima: 15 mg/semana.","Diabetes tipo 2 acima de 10 anos: manutenção de 5 mg ou 10 mg; máxima de 10 mg/semana, conforme bula/prescrição.","Aplicar sob a pele no abdome, coxa ou parte de trás do braço por outra pessoa, em qualquer horário e independente das refeições.","Esquecimento/troca de dia: seguir a bula; a troca do dia exige pelo menos 3 dias (72 horas) entre doses."],
+    fonteNome:"Bula do paciente do Mounjaro (Eli Lilly), reprodução identificada conferida em 16/12/2026",
+    fonteUrl:"https://bula.com.br/original/mounjaro"},
+  "ozempic":{para:"Diabetes tipo 2 em adultos insuficientemente controlado, com dieta e exercício, conforme a bula.",
+    apresentacoes:"Caneta subcutânea que libera 0,25 mg/0,5 mg e apresentação de 1 mg, conforme a embalagem.",
+    posologia:["Começar com 0,25 mg 1x/semana por 4 semanas; 0,25 mg é dose inicial, não manutenção.","Depois, 0,5 mg 1x/semana por pelo menos 4 semanas.","Se o médico indicar controle adicional, pode aumentar para 1 mg 1x/semana; doses semanais acima de 1 mg não são recomendadas na bula brasileira conferida.","Aplicar sob a pele no abdome, coxa ou parte superior do braço, em qualquer horário e independente das refeições.","Troca do dia: pelo menos 3 dias desde a última aplicação."],
+    fonteNome:"Bula do paciente Ozempic — Novo Nordisk Brasil",
+    fonteUrl:"https://www.novonordisk.com.br/content/dam/nncorp/br/pt/pdfs/bulas/patient/Ozempic_3mL_1mg_Paciente.pdf?&utmi_p=_ozempic&utmi_pc=Html&utmi_cp=Conteudo+Geral"},
+  "wegovy":{para:"Controle de peso, incluindo perda e manutenção, com dieta hipocalórica e atividade física, em adultos e adolescentes conforme critérios da bula.",
+    apresentacoes:"Caneta subcutânea semanal de 0,25 mg, 0,5 mg, 1 mg, 1,7 mg ou 2,4 mg; intensificação específica consta da bula atual.",
+    posologia:["Escalonamento semanal: semanas 1–4, 0,25 mg; 5–8, 0,5 mg; 9–12, 1 mg; 13–16, 1,7 mg; a partir da semana 17, manutenção de 2,4 mg.","Adolescentes a partir de 12 anos seguem o mesmo escalonamento até 2,4 mg ou dose máxima tolerada, conforme prescrição.","A bula atual prevê intensificação para 7,2 mg/semana apenas em adultos com IMC inicial ≥30 kg/m² e resposta insuficiente a 2,4 mg, após pelo menos 4 semanas nessa dose e avaliação médica.","Aplicar 1x/semana, em qualquer horário, com ou sem refeições; troca de dia exige pelo menos 3 dias entre doses."],
+    fonteNome:"Bula do paciente Wegovy — Novo Nordisk Brasil",
+    fonteUrl:"https://www.novonordisk.com.br/content/dam/nncorp/br/pt/pdfs/bulas/patient/Wegovy_Bula_Paciente.pdf"},
+  "saxenda":{para:"Controle crônico do peso com dieta hipocalórica e exercício, em adultos e adolescentes conforme critérios de IMC/peso da bula.",
+    apresentacoes:"Caneta subcutânea de 3 mL (6 mg/mL) que libera 0,6 mg, 1,2 mg, 1,8 mg, 2,4 mg ou 3,0 mg.",
+    posologia:["Começar com 0,6 mg 1x/dia por pelo menos 1 semana.","Aumentar 0,6 mg a cada semana ou mais: 1,2 mg, 1,8 mg, 2,4 mg e manutenção de 3,0 mg 1x/dia.","Doses acima de 3,0 mg/dia não são recomendadas.","Aplicar sob a pele em qualquer horário, com ou sem alimento, preferencialmente no mesmo horário.","Esquecimento dentro de 12 horas do horário habitual: aplicar ao lembrar; se faltarem menos de 12 horas para a próxima, pular e retomar o esquema, sem dobrar."],
+    fonteNome:"Bula do paciente Saxenda — Novo Nordisk Brasil",
+    fonteUrl:"https://www.novonordisk.com.br/content/dam/nncorp/br/pt/pdfs/bulas/patient/Saxenda_Bula_Paciente1.pdf"},
+  "trulicity":{para:"Diabetes tipo 2 em monoterapia ou associação, com dieta e exercício, conforme a bula.",
+    apresentacoes:"Caneta de uso único subcutânea de 0,75 mg/0,5 mL ou 1,5 mg/0,5 mL.",
+    posologia:["Adultos em monoterapia: começar com 0,75 mg 1x/semana; pode aumentar para 1,5 mg 1x/semana se o médico indicar.","Adultos em terapia de associação: dose recomendada de 1,5 mg 1x/semana.","Acima de 10 anos: começar com 0,75 mg 1x/semana; pode aumentar para 1,5 mg 1x/semana conforme prescrição.","Máxima: 1,5 mg/semana. Aplicar em qualquer horário, independente das refeições.","Dose esquecida/troca de dia: respeitar pelo menos 3 dias (72 horas) até a próxima dose, conforme a bula."],
+    fonteNome:"Bula do paciente Trulicity (Eli Lilly), reprodução identificada conferida em 16/12/2026",
+    fonteUrl:"https://bula.com.br/original/trulicity"},
+  "rybelsus":{para:"Diabetes tipo 2 em adultos quando dieta e exercício não são suficientes, sozinho ou com outros antidiabéticos conforme a bula.",
+    apresentacoes:"Comprimidos de 3 mg, 7 mg e 14 mg. Sempre 1 comprimido por dia; não somar dois para montar dose maior.",
+    posologia:["Começar com 3 mg 1x/dia durante 1 mês.","Depois, 7 mg 1x/dia por pelo menos 1 mês.","Se o médico indicar, aumentar para 14 mg 1x/dia.","Tomar em jejum de pelo menos 8 horas, inteiro com até 120 mL de água; não partir, esmagar ou mastigar.","Esperar pelo menos 30 minutos antes de comer, beber ou tomar outro medicamento oral.","Esquecimento: pular a dose perdida e tomar 1 comprimido na manhã seguinte, sem dobrar."],
+    fonteNome:"Bula do paciente Rybelsus — Novo Nordisk Brasil",
+    fonteUrl:"https://www.novonordisk.com.br/content/dam/nncorp/br/pt/pdfs/bulas/patient/Rybelsus_Bula_PACIENTE.pdf"},
+  "metformina":{para:"Diabetes tipo 2, e outras indicações específicas da bula, isoladamente ou em associação. A dose é individualizada por glicemia, tolerância e função renal.",
+    apresentacoes:"Comprimidos comuns de 500 mg, 850 mg e 1 g; liberação prolongada/XR de 500 mg, 750 mg, 850 mg e 1 g. Comum e XR não têm o mesmo esquema.",
+    posologia:["Tomar durante ou após refeição, começando baixo e aumentando gradualmente para reduzir efeitos gastrointestinais.","Comprimido comum de 500 mg em adultos: início usual de 1 comprimido 2x/dia (café da manhã e jantar); aumentos semanais conforme médico, até 2.500 mg/dia.","Comprimido comum de 850 mg: início usual de 1 comprimido no café da manhã; aumentos a cada 2 semanas conforme médico, até 2.550 mg/dia.","Crianças acima de 10 anos no comprimido comum: início de 1 comprimido de 500 mg/dia e máxima de 2.000 mg/dia, conforme prescrição.","XR: em geral 1x/dia no jantar, com início e máxima próprios da concentração; não partir/mastigar e não converter esquema sem farmacêutico/médico."],
+    alertas:["Rim com função muito reduzida, fígado, infecção grave, desidratação, contraste iodado e álcool exigem conferência; acidose láctica é rara, mas grave.","Náusea, diarreia e dor abdominal são comuns no início; sintoma importante ou persistente pede farmacêutico/médico."],
+    fonteNome:"Bula profissional Glifage — Merck Brasil",
+    fonteUrl:"https://www.merckgroup.com/br-pt/bulario/Glifage_Bula_Profissional_010421.pdf"},
+  "losartana":{para:"Hipertensão e outras indicações cardiovasculares/renais específicas da bula, conforme prescrição.",
+    apresentacoes:"Comprimidos revestidos, frequentemente de 50 mg, e associações. Confira se há diurético ou outro princípio ativo junto.",
+    posologia:["Hipertensão: dose usual inicial e de manutenção de 50 mg 1x/dia para a maioria dos adultos.","Se o médico indicar, pode aumentar para 100 mg 1x/dia; efeito máximo em 3 a 6 semanas.","Pode tomar com ou sem alimentos, preferencialmente no mesmo horário.","Esquecimento: não tomar dose extra; tomar a próxima no horário habitual, sem dobrar.","Insuficiência cardíaca e outras indicações têm início/escalonamento próprios: seguir a prescrição."],
+    alertas:["Gravidez é alerta importante: farmacêutico/médico antes de dispensar.","Tontura, pressão baixa, alteração renal/potássio e uso de diurético/anti-inflamatório exigem conferência."],
+    fonteNome:"Bula do paciente losartana potássica — Bulário ANVISA",
+    fonteUrl:"https://bula-anvisa.s3.sa-east-1.amazonaws.com/105730534_paciente.pdf"},
+  "amoxicilina":{para:"Infecções bacterianas sensíveis à amoxicilina, conforme diagnóstico e prescrição. Associação com clavulanato é outro produto/esquema.",
+    apresentacoes:"Cápsulas de 500 mg e suspensão oral de 250 mg/5 mL ou 500 mg/5 mL, entre outras apresentações.",
+    posologia:["Adultos e crianças acima de 40 kg: dose padrão de 250 mg de 8/8 horas, podendo aumentar para 500 mg de 8/8 horas em infecções mais graves, conforme prescrição.","Crianças abaixo de 40 kg: dose padrão de 20 a 50 mg/kg/dia dividida de 8/8 horas; máxima citada de 150 mg/kg/dia em doses divididas, conforme prescrição.","Doses altas e esquemas curtos/específicos só conforme receita; insuficiência renal exige ajuste médico.","Completar dose, intervalo e duração prescritos; não guardar sobra para reutilizar."],
+    alertas:["Alergia a penicilina/cefalosporina, reação na pele, falta de ar, diarreia importante ou piora exigem farmacêutico/atendimento."],
+    fonteNome:"Bula do paciente amoxicilina — Bulário ANVISA",
+    fonteUrl:"https://bula-anvisa.s3.sa-east-1.amazonaws.com/1023504650038_paciente.pdf"},
+  "azitromicina":{para:"Infecções bacterianas sensíveis à azitromicina, conforme diagnóstico e prescrição.",
+    apresentacoes:"Comprimidos de 500 mg para adultos/crianças acima de 45 kg e suspensão oral para esquemas pediátricos conforme a bula.",
+    posologia:["Adultos, na maioria das indicações orais: 500 mg 1x/dia por 3 dias (total de 1.500 mg), conforme prescrição.","Indicação sexualmente transmissível específica pode ter dose única de 1.000 mg; só conforme receita.","Crianças: em geral total de 30 mg/kg, frequentemente 10 mg/kg 1x/dia por 3 dias; máxima diária de 500 mg e total máximo de 1.500 mg, conforme prescrição.","Comprimido de 500 mg somente para crianças acima de 45 kg; abaixo disso, apresentação/esquema são outros.","Pode ser administrada com ou sem alimentos na bula conferida; seguir a apresentação dispensada."],
+    alertas:["Alergia a macrolídeo, problema hepático, arritmia/QT longo, diarreia importante ou reação na pele exigem farmacêutico/médico."],
+    fonteNome:"Bula do paciente azitromicina — Bulário ANVISA",
+    fonteUrl:"https://bula-anvisa.s3.sa-east-1.amazonaws.com/1832601400016_paciente.pdf"},
+  "levotiroxina":{para:"Hipotireoidismo e supressão de TSH em situações específicas, com dose definida por idade, peso, coração e exames hormonais.",
+    apresentacoes:"Comprimidos em mcg: 12,5; 25; 37,5; 50; 62,5; 75; 88; 100; 112; 125; 150; 175; 200 e 300 mcg, conforme marca.",
+    posologia:["Adultos com hipotireoidismo: início usual de 50 mcg 1x/dia, aumentando 25 mcg a cada 2–3 semanas conforme médico/exames.","Hipotireoidismo antigo ou risco cardíaco: início mais baixo, como 25 mcg/dia; idosos também começam baixo.","Manutenção adulta usual: 75 a 125 mcg/dia; alguns pacientes precisam até 200 mcg/dia.","Crianças: em geral cerca de 3 mcg/kg/dia; recém-nascidos, 5–6 mcg/kg/dia, sempre ajustado por exames e prescrição.","Tomar com líquido e estômago vazio, 30–60 minutos antes ou 2 horas após alimento/café; não partir, abrir ou mastigar, salvo orientação específica da bula/farmacêutico."],
+    fonteNome:"Bula do paciente Puran T4, texto identificado conferido em 16/12/2026; confirmar a marca dispensada"},
+  "omeprazol":{para:"Úlcera duodenal/gástrica, esofagite de refluxo e profilaxia conforme a bula; outras indicações têm esquemas próprios.",
+    apresentacoes:"Cápsulas de 10 mg, 20 mg e 40 mg, conforme produto. Não mastigar os microgrânulos.",
+    posologia:["Adultos — úlcera duodenal: 20 mg 1x/dia antes do café da manhã por 2 a 4 semanas.","Adultos — úlcera gástrica/esofagite de refluxo: 20 mg 1x/dia antes do café da manhã por 4 a 8 semanas.","Profilaxia: 10 mg ou 20 mg antes do café da manhã, conforme prescrição.","Crianças acima de 1 ano com esofagite: 10 mg pela manhã; acima de 20 kg, 20 mg, conforme prescrição.","Tomar com líquido imediatamente antes da refeição, preferencialmente pela manhã."],
+    fonteNome:"Bula do paciente omeprazol — Bulário ANVISA",
+    fonteUrl:"https://bula-anvisa.s3.sa-east-1.amazonaws.com/1049714610079_paciente.pdf"},
+  "salbutamol":{para:"Alívio/prevenção de broncoespasmo em asma, bronquite crônica e enfisema, conforme a bula. É medicamento de resgate, não substitui tratamento de manutenção quando prescrito.",
+    apresentacoes:"Spray dosimetrado de 100 mcg/dose com 200 doses e solução para nebulização em apresentação própria.",
+    posologia:["Crise/broncoespasmo agudo — adultos: 100 ou 200 mcg (1 ou 2 doses).","Crianças: 100 mcg (1 dose), podendo aumentar para 200 mcg (2 doses) se necessário, conforme orientação médica/farmacêutico.","Prevenção antes de exercício/alérgeno — adultos: 200 mcg (2 doses); crianças: 100 mcg (1 dose), podendo chegar a 200 mcg se necessário.","Terapia crônica citada na bula: até 200 mcg (2 doses) 4x/dia; não exceder 4 usos/dia sem orientação médica.","Necessidade crescente, alívio curto ou falta de ar importante é sinal para atendimento urgente, não para insistir no balcão."],
+    fonteNome:"Bula do paciente Aerolin spray — Bulário ANVISA",
+    fonteUrl:"https://bula-anvisa.s3.sa-east-1.amazonaws.com/101070226_paciente.pdf"},
+  "loratadina":{para:"Sintomas de rinite alérgica e urticária, conforme a bula.",
+    apresentacoes:"Comprimidos de 10 mg e xarope de 1 mg/mL. Comprimido e xarope têm idades próprias.",
+    posologia:["Adultos e crianças acima de 12 anos ou acima de 30 kg: 10 mg 1x/dia; não passar de 10 mg em 24 horas.","Xarope em crianças de 2 a 12 anos abaixo de 30 kg: 5 mL (5 mg) 1x/dia.","Xarope em crianças de 2 a 12 anos acima de 30 kg: 10 mL (10 mg) 1x/dia.","Doença hepática ou insuficiência renal pode exigir dose inicial em dias alternados: farmacêutico antes de orientar."],
+    fonteNome:"Bula do paciente loratadina — Bulário ANVISA",
+    fonteUrl:"https://bula-anvisa.s3.sa-east-1.amazonaws.com/105730624_paciente.pdf"},
+  "cetirizina":{para:"Sintomas nasais/oculares da rinite alérgica e sintomas de urticária, conforme a bula.",
+    apresentacoes:"Comprimidos/cápsulas de 10 mg e solução oral de 1 mg/mL. Confira idade e status de prescrição da apresentação dispensada.",
+    posologia:["Adultos e crianças acima de 12 anos: 10 mg 1x/dia; máxima de 10 mg/dia.","Solução oral — crianças de 2 a 6 anos: 2,5 mL (2,5 mg) 2x/dia, manhã e noite.","Solução oral — crianças de 6 a 12 anos: 5 mL (5 mg) 2x/dia ou 10 mL (10 mg) 1x/dia, conforme bula/orientação.","Insuficiência renal exige ajuste individual; sonolência pode ocorrer."],
+    fonteNome:"Bulas de cetirizina/Reactine conferidas em 16/12/2026; confirmar a apresentação dispensada"},
+  "fexofenadina":{para:"Manifestações alérgicas como rinite alérgica e urticária, conforme a bula, em uso adulto/pediátrico acima de 12 anos.",
+    apresentacoes:"Comprimidos revestidos de 120 mg e 180 mg. Não partir ou mastigar.",
+    posologia:["Rinite alérgica: 120 mg 1x/dia ou 180 mg 1x/dia, conforme apresentação/orientação.","Urticária: 180 mg 1x/dia.","Tomar com água por via oral.","Esquecimento: tomar ao lembrar; se estiver perto da próxima dose, esperar o horário seguinte e não dobrar."],
+    fonteNome:"Bula do paciente cloridrato de fexofenadina — Bulário ANVISA",
+    fonteUrl:"https://bula-anvisa.s3.sa-east-1.amazonaws.com/100431305_paciente.pdf"},
+  "ibuprofeno-600":{para:"Dor/inflamação com apresentação de 600 mg sob prescrição. Não aplicar automaticamente o esquema da cápsula mole de 400 mg.",
+    apresentacoes:"Comprimidos/cápsulas de 600 mg, conforme produto. Confira status, dose e duração na receita/bula.",
+    notaPosologia:"Se o cliente pediu cápsula mole de 400 mg, busque “ibuprofeno 400” para ver o esquema conferido dessa apresentação; para 600 mg, vale a prescrição.",
+    fonteNome:"Aviso de apresentação na base interna; posologia de 600 mg pendente de conferência específica"},
+  "insulina":{para:"Diabetes conforme tipo de insulina, concentração, dispositivo e esquema prescritos. Tipos diferentes têm início e duração diferentes.",
+    apresentacoes:"Canetas, refis e frascos de insulinas basal, rápida, ultrarrápida, regular, NPH e misturas, em concentrações próprias.",
+    notaPosologia:"Não existe uma dose única de “insulina”: tipo, concentração, horário, refeições, glicemia e ajuste são da prescrição. Nunca converter unidades ou trocar tipo no balcão.",
+    fonteNome:"Orientação de segurança da classe; posologia depende do tipo prescrito"},
+  "anticoncepcional":{para:"Prevenção de gravidez conforme composição e esquema da cartela prescrita. Não protege contra ISTs.",
+    apresentacoes:"Cartelas combinadas ou só de progestagênio, com 21, 24, 28 ou outro número de comprimidos e pausas diferentes.",
+    notaPosologia:"Horário, pausa e conduta no esquecimento dependem da composição e da semana da cartela. Confira a bula da marca exata com o farmacêutico; não use regra genérica.",
+    fonteNome:"Orientação de segurança da classe; esquema depende da cartela exata"},
+  "clonazepam":{para:"Medicamento controlado usado conforme prescrição para condições neurológicas/psiquiátricas específicas. Atenda com discrição.",
+    apresentacoes:"Comprimidos e gotas em concentrações diferentes. Confira receita, retenção, dose, quantidade e validade.",
+    notaPosologia:"Dose é individual e a retirada pode exigir redução gradual médica. Não apresentar faixa genérica como orientação de uso e não sugerir aumento, troca ou suspensão.",
+    fonteNome:"Orientação de segurança para controlado; posologia individual na prescrição/bula"},
+  "dipirona":{para:"Dor e febre, conforme a bula da apresentação. A concentração muda a dose em gotas/mL.",
+    apresentacoes:"Comprimidos de 500 mg/1 g e solução oral/gotas de 500 mg/mL (1 mL = 20 gotas; 1 gota = 25 mg), entre outras.",
+    posologia:["Gotas 500 mg/mL — adultos e adolescentes acima de 15 anos: 20 a 40 gotas por dose, até 40 gotas 4x/dia.","Gotas por peso: 5–8 kg, 2–5 gotas/dose; 9–15 kg, 3–10; 16–23 kg, 5–15; 24–30 kg, 8–20; 31–45 kg, 10–30; 46–53 kg, 15–35 gotas/dose.","Máximas diárias das gotas por faixa: 20, 40, 60, 80, 120 e 140 gotas/dia, respectivamente, em até 4 tomadas.","Contraindicado abaixo de 3 meses ou abaixo de 5 kg na bula conferida; criança pequena exige farmacêutico.","Comprimido: seguir mg e intervalo da bula da apresentação, sem duplicar dipirona de associação/antigripal."],
+    alertas:["Alergia a dipirona/anti-inflamatório, asma, problema de medula, gravidez e queda de pressão exigem farmacêutico.","Febre persistente, dor intensa, rigidez de nuca, falta de ar ou piora exigem atendimento."],
+    fonteNome:"Bula do paciente dipirona gotas 500 mg/mL — Bulário ANVISA",
+    fonteUrl:"https://bula-anvisa.s3.sa-east-1.amazonaws.com/118190313_paciente.pdf"},
+  "paracetamol":{para:"Dor leve a moderada e febre, conforme a bula. O risco principal é duplicar paracetamol e passar da dose máxima, com lesão hepática.",
+    apresentacoes:"Comprimidos de 500 mg e 750 mg e gotas/soluções pediátricas em concentrações próprias.",
+    posologia:["Adultos e acima de 12 anos — 500 mg: 1 a 2 comprimidos 3 a 4x/dia.","Adultos e acima de 12 anos — 750 mg: 1 comprimido 3 a 5x/dia.","Intervalo de 4 a 6 horas; máxima de 4.000 mg/dia e 1.000 mg por dose, somando todas as fontes de paracetamol.","Comprimido de 750 mg é contraindicado abaixo de 12 anos na bula conferida.","Crianças abaixo de 12 anos em apresentação pediátrica: dose usual de 10–15 mg/kg/dose a cada 4–6 horas, sem passar de 5 administrações/24 horas; abaixo de 11 kg ou 2 anos, médico antes.","Pode ser tomado independente das refeições, com líquido."],
+    alertas:["Doença hepática, álcool, baixo peso, gravidez e uso de associação com paracetamol exigem farmacêutico."],
+    fonteNome:"Bula do paciente paracetamol/Tylenol — Bulário ANVISA",
+    fonteUrl:"https://bula-anvisa.s3.sa-east-1.amazonaws.com/1123633260070_paciente.pdf"},
+  "ibuprofeno":{para:"Alívio temporário de febre e dor leve a moderada, conforme a apresentação. Dose/idade/status mudam entre cápsula mole, comprimido e suspensão.",
+    apresentacoes:"Cápsula mole/comprimido de 400 mg e apresentações pediátricas próprias. Confira se a apresentação é isenta ou de prescrição.",
+    posologia:["Cápsula mole de 400 mg acima de 12 anos: 1 cápsula; se necessário, repetir com intervalo mínimo de 4–6 horas.","Máxima dessa apresentação: 3 cápsulas (1.200 mg) em 24 horas.","Tomar durante ou após refeições para reduzir desconforto gástrico; não prolongar por mais de 7 dias sem médico na bula conferida.","Criança abaixo de 12 anos: não usar a cápsula de 400 mg; apresentação pediátrica e peso precisam de farmacêutico/bula própria."],
+    alertas:["Úlcera/sangramento, rim, coração/pressão, asma/alergia a anti-inflamatório, gravidez e anticoagulante exigem farmacêutico."],
+    fonteNome:"Bula de ibuprofeno cápsula mole 400 mg conferida em 16/12/2026; confirmar a apresentação dispensada"}
+};
+
 /* ---------- lista do cliente (registro unificado) ---------- */
 var registro={}; /* id -> {id,nome,preco,link,fonteLabel} */
 var lista={};    /* id -> quantidade */
@@ -1345,9 +1590,9 @@ function renderLista(){
         +'<span>'+lista[id]+'</span>'
         +'<button type="button" data-inc="'+id+'" aria-label="Aumentar quantidade de '+escapar(p.nome)+'">+</button></div>'
         +'</div><div style="text-align:right">'
-        +(temPreco?'<div class="price">'+reais(p.preco*lista[id])+'</div>'
+        +(temPreco?'<div class="preco-secundario">secundário<br><strong>'+reais(p.preco*lista[id])+'</strong></div>'
             +(lista[id]>1?'<div class="li-price">'+reais(p.preco)+' cada</div>':"")
-          :'<div class="preco-conferir">conferir<br>na loja</div>')
+          :'<div class="preco-secundario">preço/estoque<br>confirmar na loja</div>')
         +'<button type="button" class="btn-remove" data-remove="'+id+'">Remover</button></div></div>';
     }).join("");
   }
@@ -1397,7 +1642,7 @@ var PRODUTOS = [
       {id:"soro-fisiologico", motivo:"apoio à hidratação e ao conforto das vias nasais."},
       {id:"vitamina-c", motivo:"item de rotina para quem quer reforçar o cuidado diário."}
     ]},
-  { id:"ibuprofeno", nome:"Ibuprofeno 400 mg — comprimidos", categoria:"dor-febre", tipo:"MIP",
+  { id:"ibuprofeno", nome:"Ibuprofeno 400 mg", categoria:"dor-febre", tipo:"MIP",
     descricao:"Anti-inflamatório e analgésico, conforme a bula.",
     tags:["ibuprofeno","advil","dor","inflamacao","anti-inflamatorio"], grupo:"analgesico",
     relacionados:[
@@ -1797,8 +2042,8 @@ function htmlCardCampanha(c){
     +'<div class="reason"><b>Combina porque</b> é item de campanha isento da mesma necessidade desta compra — e está dentro da validade conferida.</div>'
     +'<div class="frase-cliente"><span>Frase para o cliente</span>“'+escapar(apoio.frase10)+'”</div>'
     +(c.seguranca==="suplemento"?'<p class="desc"><strong>Atenção:</strong> suplemento — confirmar com o farmacêutico antes de indicar.</p>':"")
-    +'<div class="card-source"><strong>Fonte:</strong> campanha conferida por você — confirme preço e estoque na loja.</div>'
-    +'<div class="card-foot"><div class="preco-conferir">Preço e estoque:<br>conferir na loja</div>'
+    +'<div class="card-source"><strong>Fonte:</strong> campanha conferida por você.</div>'
+    +'<div class="card-foot"><div class="preco-secundario">Preço/estoque secundários:<br>confirmar na loja</div>'
     +'<button type="button" class="btn-add camp" data-add="camp'+c.id+'"></button></div>'
     +'</article>';
 }
@@ -2789,6 +3034,10 @@ function contextoCategoria(poolKey,termo){
 function resolverBusca(termo){
   var t=normalizar(termo);
   if(t.length<3) return null;
+  if(t.indexOf("ibuprofeno")>-1 && t.indexOf("400")>-1){
+    var ibu400=porIdDemo("ibuprofeno");
+    if(ibu400) return contextoProduto(ibu400,termo);
+  }
   var med=encontrarMedicamento(termo,70);
   if(med) return contextoMed(med,termo);
   if(TERMOS_CATEGORIA[t]) return contextoCategoria(TERMOS_CATEGORIA[t],termo);
@@ -2907,8 +3156,8 @@ function htmlCardIndicacao(item){
     +'</div>'
     +'<div class="card-foot">'
     +(item.precoRegistrado!=null
-      ? '<div class="price-block"><span class="price">'+reais(item.precoRegistrado)+'</span></div>'
-      : '<div class="preco-conferir">Preço e estoque:<br>conferir na loja</div>')
+      ? '<div class="preco-secundario">Preço secundário registrado:<br><strong>'+reais(item.precoRegistrado)+'</strong></div>'
+      : '<div class="preco-secundario">Preço/estoque secundários:<br>confirmar na loja</div>')
     +'<div class="card-actions">'
     +(item.linkRegistrado
       ? '<a class="link-venancio" href="'+escapar(item.linkRegistrado)
@@ -3578,9 +3827,8 @@ function htmlCardReal(p,item){
     +(item.cautela?'<p class="desc"><strong>Atenção:</strong> '+escapar(item.cautela)+'</p>':"")
     +'<div class="card-source"><strong>Fonte:</strong> '+escapar(fonteProdutoLabel(p))
     +'<br>'+escapar(disponibilidadeProdutoLabel(p))+'</div>'
-    +'<div class="card-foot"><div class="price-block">'
-    +(p.precoLista?'<span class="price-old">'+reais(p.precoLista)+'</span>':"")
-    +'<span class="price">'+reais(p.preco)+'</span></div>'
+    +'<div class="card-foot"><div class="preco-secundario">Preço secundário na fonte:<br><strong>'
+    +reais(p.preco)+'</strong></div>'
     +'<div class="card-actions"><a class="link-venancio" href="'+escapar(p.link)
     +'" target="_blank" rel="noopener">Ver na Venâncio ↗</a>'
     +'<button type="button" class="btn-add" data-add="'+escapar(p.id)+'"></button></div></div>'
@@ -3746,6 +3994,128 @@ async function executarBuscaVenancio(plano,seq,sinal){
   }
 }
 
+/* ---------- ficha clínica + atalhos de conferência ---------- */
+function linkGoogleVenancio(nome){
+  return "https://www.google.com/search?q="
+    +encodeURIComponent((nome||"").trim()+" Drogaria Venâncio");
+}
+function linkGoogleBula(nome){
+  return "https://www.google.com/search?q="
+    +encodeURIComponent((nome||"").trim()+" bula ANVISA");
+}
+function coberturaFichas(){
+  var especificas=MEDS.filter(function(m){
+    return !!(FICHAS_MED[m.id] && FICHAS_MED[m.id].posologia);
+  }).length;
+  return {especificas:especificas,total:MEDS.length,
+    pendentes:MEDS.length-especificas,
+    mip:Object.keys(FICHAS_MED).filter(function(id){
+      return FICHAS_MED[id].posologia
+        && !MEDS.some(function(m){ return m.id===id; });
+    }).length};
+}
+function fichaDoContexto(contexto){
+  if(!contexto) return null;
+  if(contexto.tipo==="med"){
+    return {nome:contexto.med.nome,nomeCurto:nomeCurtoMedicamento(contexto.med),
+      pa:contexto.med.pa,classeKey:contexto.med.classe,
+      classeRotulo:(contexto.classe&&contexto.classe.rotulo)||"Medicamento",
+      selo:contexto.med.selo,detalhes:contexto.med.detalhes||[],
+      especifica:FICHAS_MED[contexto.med.id]||null,
+      frase:contexto.classe?contexto.classe.frase:""};
+  }
+  if(contexto.tipo==="produto" && contexto.produto
+      && FICHAS_MED[contexto.produto.id]){
+    var p=contexto.produto;
+    return {nome:p.nome,nomeCurto:p.nome.split(" — ")[0],pa:p.id,
+      classeKey:"dor-febre-mip",classeRotulo:"Analgésico/antitérmico isento",
+      selo:"mip",detalhes:[],especifica:FICHAS_MED[p.id],
+      frase:FRASES_DEMO[p.id]||""};
+  }
+  return null;
+}
+function htmlListaFicha(itens){
+  return '<ul>'+(itens||[]).map(function(x){
+    return '<li>'+escapar(x)+'</li>';
+  }).join("")+'</ul>';
+}
+function htmlFichaMedicamento(contexto){
+  var ficha=fichaDoContexto(contexto);
+  if(!ficha) return "";
+  var classe=FICHAS_CLASSE[ficha.classeKey]||FICHAS_CLASSE["geral-med"];
+  var esp=ficha.especifica;
+  var verificada=!!(esp && esp.posologia);
+  var cobertura=coberturaFichas();
+  var alertas=[];
+  ((esp&&esp.alertas)||[]).concat(classe.alertas||[]).forEach(function(x){
+    if(alertas.indexOf(x)===-1) alertas.push(x);
+  });
+  var status=ficha.selo==="receita"
+    ? "Venda sob prescrição"+((ficha.detalhes||[]).length
+        ? " · "+ficha.detalhes.join(" · ") : "")
+    : "Isento de prescrição na apresentação conferida — confirmar a embalagem dispensada";
+  var posologia=verificada
+    ? htmlListaFicha(esp.posologia)
+    : '<p><strong>Posologia: confirmar na bula/farmacêutico.</strong> '
+      +escapar((esp&&esp.notaPosologia)
+        || "Esta ficha ainda não tem dose específica verificada para este medicamento; não deduza dose pela classe.")
+      +' Confira a receita, a concentração/apresentação e a bula do produto dispensado.</p>';
+  var fonte=esp
+    ? escapar(esp.fonteNome||"Bula conferida")
+    : "Orientação geral da classe na base interna; posologia específica pendente de conferência em bula.";
+  var botaoBula=esp&&esp.fonteUrl
+    ? '<a class="btn teal" href="'+escapar(esp.fonteUrl)
+      +'" target="_blank" rel="noopener">Ver bula ↗</a>'
+    : '<a class="btn teal" href="'+escapar(linkGoogleBula(ficha.nomeCurto))
+      +'" target="_blank" rel="noopener">Buscar bula no Google ↗</a>';
+  return '<article class="med-ficha'+(ficha.selo==="receita"?" rx":"")+'" aria-label="Ficha do medicamento">'
+    +'<div class="med-ficha-top"><div class="prod-icon'+(ficha.selo==="receita"?"":" blue")+'">'
+    +icone("pill")+'</div><div class="med-ficha-main">'
+    +'<div class="eyebrow">Ficha rápida de balcão</div>'
+    +'<h2>'+escapar(ficha.nome)+'</h2>'
+    +'<p class="med-pa"><strong>Princípio ativo:</strong> '+escapar(ficha.pa)
+    +' · <strong>Classe:</strong> '+escapar(ficha.classeRotulo)+'</p>'
+    +'<div class="med-status">'+htmlSelo(ficha.selo,ficha.detalhes)
+    +(verificada
+      ? '<span class="seal exact">Posologia específica conferida</span>'
+      : '<span class="seal confirmar">Posologia específica pendente</span>')
+    +'</div></div></div>'
+    +'<div class="med-aviso"><strong>Informação geral de bula, não recomendação personalizada.</strong> '
+    +'Vale a prescrição, a apresentação dispensada e a orientação do farmacêutico. '
+    +'Não ajuste dose, não troque medicamento e não indique para outra pessoa a partir desta ficha.</div>'
+    +'<div class="med-grid">'
+    +'<section class="med-bloco"><h3>Para que serve</h3><p>'
+    +escapar((esp&&esp.para)||classe.para)+'</p></section>'
+    +'<section class="med-bloco"><h3>Apresentações comuns</h3><p>'
+    +escapar((esp&&esp.apresentacoes)||classe.apresentacoes)+'</p></section>'
+    +'<section class="med-bloco posologia'+(esp?"":" med-pendente")+'">'
+    +'<h3>Posologia usual conforme a bula</h3>'+posologia+'</section>'
+    +'<section class="med-bloco"><h3>Contraindicações e alertas principais</h3>'
+    +htmlListaFicha(alertas)+'</section>'
+    +'<section class="med-bloco"><h3>Interações relevantes</h3>'
+    +htmlListaFicha(((esp&&esp.interacoes)||[]).concat(classe.interacoes||[]))
+    +'</section>'
+    +'<section class="med-bloco"><h3>Prescrição e armazenamento</h3>'
+    +'<p><strong>Status:</strong> '+escapar(status)+'.</p>'
+    +'<p style="margin-top:.45rem"><strong>Armazenamento:</strong> '
+    +escapar((esp&&esp.armazenamento)||classe.armazenamento)+'</p></section>'
+    +'</div>'
+    +(ficha.frase
+      ? '<div class="frase-cliente med-frase"><span>Frase curta de balcão</span>'
+        +escapar(ficha.frase)+'</div>' : "")
+    +'<div class="med-acoes">'+botaoBula
+    +'<a class="btn" href="'+escapar(linkGoogleVenancio(ficha.nomeCurto))
+    +'" target="_blank" rel="noopener">Conferir no Google: nome + Drogaria Venâncio ↗</a>'
+    +'<a class="btn" href="'+escapar(linkBuscaVenancio(ficha.nomeCurto))
+    +'" target="_blank" rel="noopener">Buscar na Venâncio ↗</a></div>'
+    +'<p class="med-fonte"><strong>Fonte da ficha:</strong> '+fonte
+    +' Cobertura atual: posologia específica conferida em '+cobertura.especificas
+    +' dos '+cobertura.total+' medicamentos reconhecidos, mais '+cobertura.mip
+    +' isentos frequentes; os demais '+cobertura.pendentes
+    +' têm ficha por classe e posologia pendente, sem dose inventada.</p>'
+    +'</article>';
+}
+
 function htmlAlertaContexto(contexto){
   if(contexto.tipo!=="med") return "";
   var m=contexto.med;
@@ -3766,7 +4136,7 @@ function htmlAlertaContexto(contexto){
 function htmlApoioENaoIndicar(contexto){
   if(contexto.tipo!=="med" || !contexto.classe) return "";
   var classe=contexto.classe;
-  var html='<details class="apoio-balcao"><summary>Apoio rápido e conferência</summary><dl>'
+  var html='<details class="apoio-balcao"><summary>Apoio rápido, frase e conferência</summary><dl>'
     +'<dt>Orientação interna</dt><dd>'+classe.orientacao+'</dd>'
     +'<dt>Frase curta de abordagem</dt><dd>'+escapar(classe.frase)+'</dd>'
     +'<dt>Pergunta de descoberta</dt><dd>'+escapar(classe.pergunta)+'</dd>'
@@ -3782,8 +4152,9 @@ function htmlApoioENaoIndicar(contexto){
 }
 function htmlSegurancaFinal(){
   return '<div class="alert">'+icone("alert")
-    +'<p><strong>Confira a bula/rótulo e fale com o farmacêutico</strong> se o cliente usa outros medicamentos, está grávida, amamentando, tem alergia ou se os sintomas persistirem. '
-    +'Suplemento pede cautela e confirmação com o farmacêutico. Confira a fonte de cada preço no cartão e confirme preço e estoque na loja.</p></div>';
+    +'<p><strong>Posologia é informação geral de bula:</strong> vale a prescrição e a orientação do farmacêutico. '
+    +'Confira a bula/rótulo da apresentação dispensada e fale com o farmacêutico se o cliente usa outros medicamentos, está grávida, amamentando, tem alergia ou se os sintomas persistirem. '
+    +'Suplemento pede cautela; preço/estoque são secundários e devem ser confirmados na loja.</p></div>';
 }
 function renderFrequentes(subtitulo,opcoes){
   opcoes=opcoes||{};
@@ -3807,7 +4178,7 @@ function renderFrequentes(subtitulo,opcoes){
   var buscarVenancio=opcoes.buscarVenancio!==false;
   document.getElementById("results").innerHTML=
     '<div class="sugg-head"><h2>Indicações frequentes</h2><span>'
-    +escapar(subtitulo||"Produtos isentos/cuidado pessoal já visíveis ao abrir; a página tenta buscar estes indicados na Venâncio sem bloquear a tela — ou digite o que o cliente pediu.")
+    +escapar(subtitulo||"Complementos isentos/cuidado pessoal já visíveis ao abrir; digite um medicamento para ver a ficha, a posologia e o que pode indicar junto.")
     +'</span></div>'
     +(buscarVenancio
       ? '<div id="venancioStatus">'+htmlStatusVenancio("loading",
@@ -3842,8 +4213,16 @@ function renderVazioInterno(termo){
     +'<p>Sem reconhecer o item/classe, não monto complementos nem consulto indicados automaticamente — isso evita indicar algo inseguro. '
     +'Isso não significa que o produto não exista, nem que ele seja isento de prescrição. Confira a grafia, tente marca, princípio ativo ou um termo mais genérico. '
     +'Se houver dúvida sobre receita, chame o farmacêutico antes de indicar qualquer item.</p>'
-    +'<p><a class="btn" href="'+escapar(linkBuscaVenancio(termo))
-    +'" target="_blank" rel="noopener">Buscar na Venâncio ↗</a></p>'
+    +'<div class="med-acoes" style="justify-content:center">'
+    +'<a class="btn teal" href="'+escapar(linkGoogleBula(termo))
+    +'" target="_blank" rel="noopener">Buscar bula no Google ↗</a>'
+    +'<a class="btn" href="'+escapar(linkGoogleVenancio(termo))
+    +'" target="_blank" rel="noopener">Conferir no Google: nome + Drogaria Venâncio ↗</a>'
+    +'<a class="btn" href="'+escapar(linkBuscaVenancio(termo))
+    +'" target="_blank" rel="noopener">Buscar na Venâncio ↗</a></div>'
+    +'<p class="coverage-note">Cobertura atual: '+coberturaFichas().especificas+' dos '
+    +coberturaFichas().total+' medicamentos reconhecidos têm posologia específica conferida; '
+    +'os demais têm ficha por classe com posologia pendente, sem dose inventada.</p>'
     +'<div class="quick"><span class="quick-label">Tente, por exemplo:</span>'
     +proximos.map(function(t){ return '<button type="button" class="chip" data-example="'+escapar(t)+'">'+escapar(t)+'</button>'; }).join("")
     +'</div></div>'+htmlSegurancaFinal();
@@ -3869,13 +4248,13 @@ function renderBusca(termo,opcoes){
     .slice(0,Math.max(0,8-campanhasSeguras.length));
   var plano={termoOriginal:termo,contexto:contexto,
     campanhasSeguras:campanhasSeguras,itens:itens};
-  var titulo=contexto.exactItem?"Indicações isentas":"Pode indicar junto";
+  var titulo="Pode indicar junto";
   var subtitulo=contexto.exactItem
-    ?"Item buscado isento primeiro; depois, somente complementos isentos/cuidado pessoal buscados na Venâncio, sem duplicar princípio ativo."
-    :"Para acompanhar “"+contexto.rotulo+"”, somente produtos isentos de prescrição ou de cuidado pessoal buscados na Venâncio para indicar junto.";
+    ?"Item isento buscado primeiro; depois, somente complementos isentos/cuidado pessoal, sem duplicar princípio ativo. Preço/estoque ficam secundários."
+    :"Para acompanhar “"+contexto.rotulo+"”, somente produtos isentos de prescrição ou de cuidado pessoal, sem duplicar princípio ativo. Preço/estoque ficam secundários.";
   if(campanhasSeguras.length) subtitulo+=" Campanha/meta segura aparece primeiro.";
   document.getElementById("results").innerHTML=
-    htmlAlertaContexto(contexto)
+    htmlFichaMedicamento(contexto)
     +'<div class="sugg-head"><h2>'+escapar(titulo)+'</h2><span>'+escapar(subtitulo)+'</span></div>'
     +'<div id="venancioStatus">'+htmlStatusVenancio("loading",
         "<strong>Buscando na Venâncio…</strong> Os cartões locais já estão abaixo; "
@@ -3913,7 +4292,7 @@ function sugestoesBusca(termo){
   }
   buscarMedicamentos(termo,4).forEach(function(m){
     adicionar(termoCanonicoMed(m),nomeCurtoMedicamento(m),
-      m.selo==="receita"?"Exige prescrição — ver só indicados isentos":"Isento de prescrição — ver indicados");
+      m.selo==="receita"?"Exige prescrição — ver ficha, posologia e indicados isentos":"Isento de prescrição — ver ficha, posologia e indicados");
   });
   buscarExtras(termo).slice(0,3).forEach(function(item){
     adicionar(item.nome.split(" — ")[0],item.nome,
@@ -3942,7 +4321,7 @@ function abrirAutocomplete(){
       +'<span><span class="ac-name">Nenhuma sugestão local</span><br>'
       +'<span class="ac-cat">Continue digitando ou pressione Enter para ver o retorno abaixo.</span></span></div>';
   }else{
-    acBox.innerHTML='<div class="ac-head">Sugestões locais — indicados buscados na Venâncio abaixo</div>'
+    acBox.innerHTML='<div class="ac-head">Sugestões locais — ficha e indicados abaixo</div>'
       +acItens.map(function(item,idx){
         return '<button type="button" class="ac-item" role="option" data-ac="'+idx+'">'
           +'<span><span class="ac-name">'+escapar(item.titulo)+'</span><br>'
@@ -4045,25 +4424,15 @@ document.getElementById("btnCopy").addEventListener("click",function(){
   if(!ids.length) return;
   var linhas=ids.map(function(id){
     var p=registro[id];
-    var temPreco=p.preco!=null && !isNaN(p.preco);
     return lista[id]+"x "+p.nome
-      +(temPreco?" — "+reais(p.preco*lista[id])
-          +(lista[id]>1?" ("+reais(p.preco)+" cada)":""):"")
-      +"\n   "+(p.fonteLabel||"Preço e estoque: conferir na loja")
+      +"\n   "+(p.fonteLabel||"Fonte: base interna")
       +(p.disponibilidadeLabel?"\n   "+p.disponibilidadeLabel:"")
       +(p.link?"\n   "+p.link:"")
       +(p.selo==="suplemento"?"\n   Suplemento — confirmar com o farmacêutico antes de indicar.":"");
   });
-  var todosComPreco=ids.every(function(id){
-    return registro[id].preco!=null && !isNaN(registro[id].preco);
-  });
-  var texto="Lista do cliente (somente itens isentos/cuidado pessoal — não é carrinho oficial nem reserva)\n"
+  var texto="Lista do cliente (somente complementos isentos/cuidado pessoal — não é carrinho oficial nem reserva)\n"
     +linhas.join("\n")
-    +(todosComPreco
-      ? "\nTotal pelos preços exibidos: "
-        +reais(ids.reduce(function(s,id){ return s+registro[id].preco*lista[id]; },0))
-      : "")
-    +"\nConfira a fonte de cada preço e confirme preço e estoque na loja.";
+    +"\nPreço e estoque são secundários: confirmar na loja.";
   var fb=document.getElementById("copyFeedback");
   function ok(){ fb.textContent="Lista copiada. É só colar onde precisar."; }
   function falhou(){ fb.textContent="Não foi possível copiar automaticamente neste aparelho."; }
