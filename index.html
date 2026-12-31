@@ -391,6 +391,58 @@
     .med-bloco.posologia{grid-column:auto}
     .med-acoes .btn{flex:1 1 100%;justify-content:center;text-align:center}
   }
+  /* painel de suporte — Coletar Receita (sem senha) */
+  .support-sec{padding:.4rem 0 2.2rem}
+  .support-panel{background:var(--surface);border:2px solid #bfe3da;border-radius:22px;box-shadow:var(--shadow);padding:1.35rem 1.4rem}
+  .support-head{display:flex;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+  .support-head-main{flex:1;min-width:min(100%,300px)}
+  .support-head h2{font-size:1.4rem;margin-bottom:.4rem}
+  .support-head p{margin:0;color:var(--muted);max-width:72ch}
+  .support-head p strong{color:#33514d}
+  .btn-open-system{display:inline-flex;align-items:center;gap:.5rem;background:var(--teal);color:#fff;text-decoration:none;border-radius:12px;font-weight:800;padding:.8rem 1.25rem;min-height:52px;font-size:1rem;flex:none}
+  .btn-open-system:hover{background:var(--teal-dark)}
+  .btn-open-system svg{width:18px;height:18px}
+  .support-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.6rem;margin-top:1.25rem}
+  .support-col h3{font-size:1.05rem;margin-bottom:.35rem}
+  .support-col .col-note{color:var(--muted);font-size:.9rem;margin:0 0 .8rem}
+  .check-list{display:grid}
+  .check-item{display:flex;align-items:center;gap:.75rem;padding:.65rem .7rem;min-height:54px;border-bottom:1px solid #eef4f2;border-radius:10px;cursor:pointer;font-weight:600}
+  .check-item:last-of-type{border-bottom:0}
+  .check-item:hover{background:#f4faf8}
+  .check-item input{width:24px;height:24px;flex:none;accent-color:var(--teal);cursor:pointer;margin:0}
+  .check-item:has(input:checked){background:var(--teal-soft);color:var(--teal-dark)}
+  .check-item .check-stop{color:var(--danger)}
+  .check-progress{font-size:.9rem;font-weight:700;color:var(--teal-dark);margin:.8rem 0 0;min-height:1.3em}
+  .support-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+  .support-fields .field.wide{grid-column:1/-1}
+  .support-fields .field .hint{font-size:.8rem;color:var(--muted);margin-top:.35rem}
+  .support-fields .field.erro .hint{color:var(--danger);font-weight:600}
+  .task-line{margin-top:1rem;background:#f4faf8;border:1.5px dashed #bfe3da;border-radius:13px;padding:.85rem 1rem;font-size:.98rem;font-weight:650;color:#174f47;word-break:break-word;min-height:3.2em;display:flex;align-items:center}
+  .support-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+  .btn-copy-task{background:var(--blue);color:#fff;border:0;border-radius:12px;font-weight:800;min-height:50px;padding:.7rem 1.3rem;font-size:1rem}
+  .btn-copy-task:hover{background:#0f5292}
+  .btn-copy-task:disabled{background:#b9cdd9;cursor:not-allowed}
+  .btn-clear-task{background:none;border:1.5px solid var(--line);border-radius:12px;font-weight:600;min-height:50px;padding:.7rem 1.1rem;color:var(--muted)}
+  .btn-clear-task:hover{border-color:var(--teal);color:var(--teal-dark)}
+  .support-feedback{font-size:.9rem;color:var(--teal-dark);font-weight:600;margin:.65rem 0 0;min-height:1.25em}
+  .support-privacy{font-size:.86rem;color:var(--muted);margin:.9rem 0 0}
+  .support-isentos{margin-top:1.35rem;border-top:1px solid var(--line);padding-top:1.2rem}
+  .support-isentos h3{font-size:1.05rem;margin-bottom:.35rem}
+  .support-isentos p{color:var(--muted);font-size:.92rem;margin:0 0 .85rem;max-width:78ch}
+  .support-isentos p strong{color:#33514d}
+  .isentos-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end}
+  .isentos-row .field{flex:1 1 260px}
+  .isentos-row .btn-copy-task{flex:none}
+  @media (max-width:560px){.isentos-row .btn-copy-task{flex:1 1 100%}}
+  @media (max-width:880px){
+    .support-grid{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+    .btn-open-system{flex:1 1 100%;justify-content:center;text-align:center}
+  }
+  @media (max-width:560px){
+    .support-panel{padding:1.05rem;border-radius:18px}
+    .support-fields{grid-template-columns:minmax(0,1fr)}
+    .support-actions .btn-copy-task,.support-actions .btn-clear-task{flex:1 1 100%}
+  }
   .hidden,[hidden]{display:none !important}
 </style>
 </head>
@@ -468,6 +520,90 @@
     </aside>
   </div>
 </main>
+
+<section class="support-sec" id="suporte-coletar" aria-labelledby="supportTitle">
+  <div class="wrap">
+    <div class="support-panel">
+      <div class="support-head">
+        <div class="support-head-main">
+          <h2 id="supportTitle">Painel de suporte — Coletar Receita</h2>
+          <p>Suporte visual da rotina, <strong>sem login e sem senha neste site</strong>: você faz o login direto na tela do sistema. Aqui ficam só o atalho, o checklist de conferência e o montador da linha da receita real para colar no chat do Muse.</p>
+        </div>
+        <a class="btn-open-system" href="https://pharmacy.kruzer.io/login" target="_blank" rel="noopener noreferrer">
+          Abrir pharmacy.kruzer.io
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7a1.5 1.5 0 0 1 1.5-1.5H11"/></svg>
+        </a>
+      </div>
+
+      <div class="support-grid">
+        <div class="support-col">
+          <h3>Checklist da rotina</h3>
+          <p class="col-note">Marque cada conferência antes de avançar no sistema.</p>
+          <div class="check-list" id="supportChecklist">
+            <label class="check-item"><input type="checkbox" data-support-check> <span>Item com <strong>Loja &gt; 0</strong></span></label>
+            <label class="check-item"><input type="checkbox" data-support-check> <span>Conferir o <strong>CRM na lupa</strong></span></label>
+            <label class="check-item"><input type="checkbox" data-support-check> <span>Só avançar com Situação exatamente <strong>“Regular”</strong></span></label>
+            <label class="check-item"><input type="checkbox" data-support-check> <span class="check-stop"><strong>Coletar</strong> só com o seu ok explícito neste item</span></label>
+          </div>
+          <p class="check-progress" id="supportProgress" role="status">0 de 4 conferidos</p>
+          <div class="support-actions">
+            <button type="button" class="btn-clear-task" id="btnClearChecklist">Limpar checklist</button>
+          </div>
+        </div>
+
+        <div class="support-col">
+          <h3>Montar a linha da receita real</h3>
+          <p class="col-note">Preencha os quatro campos e copie a linha pronta para colar no chat do Muse.</p>
+          <form id="supportForm" autocomplete="off" novalidate>
+            <div class="support-fields">
+              <div class="field wide">
+                <label for="supportMed">Medicamento + dosagem</label>
+                <input id="supportMed" type="text" placeholder="nome + dosagem, como está na receita" autocomplete="off">
+              </div>
+              <div class="field" id="fieldCrm">
+                <label for="supportCrm">CRM/UF</label>
+                <input id="supportCrm" type="text" placeholder="número/UF" autocomplete="off" autocapitalize="characters">
+                <div class="hint" id="hintCrm">Formato: número/UF (ex.: 000000/RJ).</div>
+              </div>
+              <div class="field" id="fieldData">
+                <label for="supportData">Data da receita</label>
+                <input id="supportData" type="text" inputmode="numeric" placeholder="dd/mm" maxlength="5" autocomplete="off">
+                <div class="hint" id="hintData">Só dia e mês: dd/mm.</div>
+              </div>
+              <div class="field" id="fieldQtd">
+                <label for="supportQtd">Quantidade</label>
+                <input id="supportQtd" type="number" inputmode="numeric" min="1" step="1" placeholder="n" autocomplete="off">
+                <div class="hint" id="hintQtd">Quantidade do item na receita.</div>
+              </div>
+            </div>
+            <output class="task-line" id="supportLine" aria-live="polite">Iniciar tarefa: [medicamento + dosagem] | CRM [número/UF] | data [dd/mm] | qtd [n]</output>
+            <div class="support-actions">
+              <button type="button" class="btn-copy-task" id="btnCopyTask" disabled>Copiar linha</button>
+              <button type="button" class="btn-clear-task" id="btnClearTask">Limpar campos</button>
+            </div>
+            <p class="support-feedback" id="supportFeedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="support-isentos">
+        <h3>Buscar isentos para indicar junto</h3>
+        <p>A busca no sistema interno é feita <strong>pelo Muse, com o cofre — sem senha neste site</strong> e sem acesso em background a partir daqui. Gere a linha, cole no chat do Muse e a resposta traz só produtos isentos indicáveis.</p>
+        <div class="isentos-row">
+          <div class="field">
+            <label for="supportIsentosMed">Medicamento buscado</label>
+            <input id="supportIsentosMed" type="text" placeholder="nome do medicamento que o cliente pediu" autocomplete="off">
+          </div>
+          <button type="button" class="btn-copy-task" id="btnCopyIsentos" disabled>Gerar e copiar “Buscar isentos para: …”</button>
+        </div>
+        <output class="task-line" id="supportIsentosLine" aria-live="polite">Buscar isentos para: [medicamento]</output>
+        <p class="support-feedback" id="supportIsentosFeedback" role="status"></p>
+      </div>
+
+      <p class="support-privacy">Nada deste painel é enviado a servidor nem fica salvo: checklist e campos vivem só nesta tela e somem ao recarregar a página. Não digite nome de paciente — as linhas levam só medicamento, CRM, data e quantidade.</p>
+    </div>
+  </div>
+</section>
 
 <section class="camp-sec" id="campanhas">
   <div class="wrap">
@@ -4864,6 +5000,121 @@ document.getElementById("btnCopy").addEventListener("click",function(){
     document.body.removeChild(ta);
   }
 });
+
+/* ---------- painel de suporte — Coletar Receita (sem senha) ----------
+   Só suporte visual: nenhum login/senha aqui, nada é enviado nem
+   salvo (sem localStorage). Checklist e campos vivem nesta tela. */
+(function(){
+  var checks=Array.prototype.slice.call(document.querySelectorAll("[data-support-check]"));
+  var progress=document.getElementById("supportProgress");
+  function atualizarProgresso(){
+    var feitos=checks.filter(function(c){ return c.checked; }).length;
+    progress.textContent = feitos===checks.length
+      ? "4 de 4 conferidos — rotina completa. Coletar continua só com o seu ok explícito."
+      : feitos+" de "+checks.length+" conferidos";
+  }
+  checks.forEach(function(c){ c.addEventListener("change",atualizarProgresso); });
+  document.getElementById("btnClearChecklist").addEventListener("click",function(){
+    checks.forEach(function(c){ c.checked=false; });
+    atualizarProgresso();
+  });
+  atualizarProgresso();
+
+  var med=document.getElementById("supportMed");
+  var crm=document.getElementById("supportCrm");
+  var data=document.getElementById("supportData");
+  var qtd=document.getElementById("supportQtd");
+  var linha=document.getElementById("supportLine");
+  var btnCopiar=document.getElementById("btnCopyTask");
+  var feedback=document.getElementById("supportFeedback");
+
+  function crmValido(v){ return /^[0-9][0-9.\-]*\s*\/\s*[A-Za-z]{2}$/.test(v); }
+  function dataValida(v){
+    var m=/^(\d{2})\/(\d{2})$/.exec(v);
+    if(!m) return false;
+    var dia=parseInt(m[1],10), mes=parseInt(m[2],10);
+    return mes>=1 && mes<=12 && dia>=1 && dia<=31;
+  }
+  function qtdValida(v){ return /^[1-9]\d*$/.test(v); }
+
+  function marcarErro(fieldId,erro){
+    document.getElementById(fieldId).classList.toggle("erro",!!erro);
+  }
+  function atualizarLinha(){
+    var vMed=med.value.trim();
+    var vCrm=crm.value.trim().toUpperCase().replace(/\s*\/\s*/,"/");
+    var vData=data.value.trim();
+    var vQtd=qtd.value.trim();
+    marcarErro("fieldCrm", vCrm!=="" && !crmValido(vCrm));
+    marcarErro("fieldData", vData!=="" && !dataValida(vData));
+    marcarErro("fieldQtd", vQtd!=="" && !qtdValida(vQtd));
+    linha.textContent="Iniciar tarefa: "+(vMed||"[medicamento + dosagem]")
+      +" | CRM "+(vCrm||"[número/UF]")
+      +" | data "+(vData||"[dd/mm]")
+      +" | qtd "+(vQtd||"[n]");
+    btnCopiar.disabled=!(vMed && crmValido(vCrm) && dataValida(vData) && qtdValida(vQtd));
+  }
+  [med,crm,qtd].forEach(function(el){
+    el.addEventListener("input",function(){ feedback.textContent=""; atualizarLinha(); });
+  });
+  data.addEventListener("input",function(){
+    var digitos=data.value.replace(/\D/g,"").slice(0,4);
+    data.value = digitos.length>2 ? digitos.slice(0,2)+"/"+digitos.slice(2) : digitos;
+    feedback.textContent="";
+    atualizarLinha();
+  });
+  document.getElementById("supportForm").addEventListener("submit",function(ev){ ev.preventDefault(); });
+  btnCopiar.addEventListener("click",function(){
+    var texto=linha.textContent;
+    function ok(){ feedback.textContent="Linha copiada. É só colar no chat do Muse."; }
+    function falhou(){ feedback.textContent="Não foi possível copiar automaticamente neste aparelho — selecione a linha acima e copie manualmente."; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(texto).then(ok,falhou);
+    }else{
+      var ta=document.createElement("textarea");
+      ta.value=texto; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); ok(); }catch(e){ falhou(); }
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById("btnClearTask").addEventListener("click",function(){
+    med.value=""; crm.value=""; data.value=""; qtd.value="";
+    feedback.textContent="";
+    atualizarLinha();
+    med.focus();
+  });
+  atualizarLinha();
+
+  /* buscar isentos: só gera/copia a linha para o chat; quem busca
+     no sistema interno é o Muse, com o cofre — nada roda aqui. */
+  var isentosMed=document.getElementById("supportIsentosMed");
+  var isentosLine=document.getElementById("supportIsentosLine");
+  var btnIsentos=document.getElementById("btnCopyIsentos");
+  var isentosFeedback=document.getElementById("supportIsentosFeedback");
+  function atualizarIsentos(){
+    var v=isentosMed.value.trim();
+    isentosLine.textContent="Buscar isentos para: "+(v||"[medicamento]");
+    btnIsentos.disabled=!v;
+  }
+  isentosMed.addEventListener("input",function(){
+    isentosFeedback.textContent="";
+    atualizarIsentos();
+  });
+  btnIsentos.addEventListener("click",function(){
+    var texto=isentosLine.textContent;
+    function ok(){ isentosFeedback.textContent="Linha copiada. É só colar no chat do Muse."; }
+    function falhou(){ isentosFeedback.textContent="Não foi possível copiar automaticamente neste aparelho — selecione a linha acima e copie manualmente."; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(texto).then(ok,falhou);
+    }else{
+      var ta=document.createElement("textarea");
+      ta.value=texto; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); ok(); }catch(e){ falhou(); }
+      document.body.removeChild(ta);
+    }
+  });
+  atualizarIsentos();
+})();
 
 /* ---------- início: busca limpa + indicações frequentes ---------- */
 campanhas.forEach(function(c){
