@@ -407,6 +407,18 @@
   .btn-copy-task:hover{background:#0f5292}
   .btn-copy-task:disabled{background:#b9cdd9;cursor:not-allowed}
   .support-feedback{font-size:.9rem;color:var(--teal-dark);font-weight:600;margin:.65rem 0 0;min-height:1.25em}
+  .system-frame{margin-top:1.15rem}
+  .system-frame-bar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.55rem}
+  .system-frame-bar strong{font-size:.95rem;color:var(--teal-dark)}
+  .system-frame-bar span{font-size:.86rem;color:var(--muted)}
+  .system-frame-wrap{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .system-frame-wrap iframe{display:block;width:100%;height:min(78vh,760px);min-height:560px;border:0;background:#fff}
+  .system-frame-note{font-size:.88rem;color:var(--muted);margin:.6rem 0 0}
+  .system-frame-note strong{color:#33514d}
+  @media (max-width:560px){
+    .system-frame-wrap{border-radius:13px}
+    .system-frame-wrap iframe{height:72vh;min-height:520px}
+  }
   .support-isentos{margin-top:1.25rem}
   .isentos-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end}
   .isentos-row .field{flex:1 1 260px}
@@ -508,6 +520,17 @@
           Abrir pharmacy.kruzer.io
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7a1.5 1.5 0 0 1 1.5-1.5H11"/></svg>
         </a>
+      </div>
+
+      <div class="system-frame">
+        <div class="system-frame-bar">
+          <strong>Sistema interno — pharmacy.kruzer.io</strong>
+          <span>Faça login e busque aqui, sem sair do balcão.</span>
+        </div>
+        <div class="system-frame-wrap">
+          <iframe src="https://pharmacy.kruzer.io/login" title="Sistema interno pharmacy.kruzer.io — login e busca de isentos" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="clipboard-read; clipboard-write"></iframe>
+        </div>
+        <p class="system-frame-note">Se a janela acima ficar em branco ou o login não segurar, use o botão <strong>“Abrir pharmacy.kruzer.io”</strong> para abrir em nova aba.</p>
       </div>
 
       <div class="support-isentos">
